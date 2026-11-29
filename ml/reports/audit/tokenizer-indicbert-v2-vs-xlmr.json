@@ -1,0 +1,31 @@
+{
+  "model": "ai4bharat/IndicBERTv2-MLM-only",
+  "revision": "8598f13fe52443bc3fc054fcd665944560145b5c",
+  "files_downloaded": "tokenizer + configs only (no weights)",
+  "per_language": {
+    "en": {
+      "indicbert_v2_tokens_per_word": 1.5404,
+      "indicbert_v2_unk_rate": 0.0,
+      "indicbert_v2_over_256": 0,
+      "xlm_r_tokens_per_word": 1.7472,
+      "xlm_r_unk_rate": 0.0,
+      "xlm_r_over_256": 0
+    },
+    "hi-Latn": {
+      "indicbert_v2_tokens_per_word": 1.9139,
+      "indicbert_v2_unk_rate": 0.0,
+      "indicbert_v2_over_256": 0,
+      "xlm_r_tokens_per_word": 2.0537,
+      "xlm_r_unk_rate": 0.0,
+      "xlm_r_over_256": 0
+    },
+    "hi": {
+      "indicbert_v2_tokens_per_word": 1.7523,
+      "indicbert_v2_unk_rate": 0.0,
+      "indicbert_v2_over_256": 0,
+      "xlm_r_tokens_per_word": 2.0026,
+      "xlm_r_unk_rate": 0.0,
+      "xlm_r_over_256": 0
+    }
+  }
+}

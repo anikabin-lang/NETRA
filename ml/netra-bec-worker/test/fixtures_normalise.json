@@ -1,0 +1,71 @@
+{
+ "normalise": [
+  {
+   "in": "Pay Rs. 2,45,000 to A/c 123456789012 IFSC TEST0123456 today",
+   "out": "Pay [FINANCIAL_INFO] to A/c [PHONE_NUMBER] IFSC [FINANCIAL_INFO] today"
+  },
+  {
+   "in": "Visit https://evil.example/login?x=1 or www.foo.example now",
+   "out": "Visit [URL] or [URL] now"
+  },
+  {
+   "in": "Mail accounts@vendor-india.example, call +91-00000-12345",
+   "out": "Mail [EMAIL_ADDRESS], call [PHONE_NUMBER]"
+  },
+  {
+   "in": "कृपया ₹ ७८,५०० आज ही भेजें, खाता १२३४५६७८९०१२",
+   "out": "कृपया [FINANCIAL_INFO] आज ही भेजें, खाता [PHONE_NUMBER]"
+  },
+  {
+   "in": "pay ment​ now‍ please",
+   "out": "pay ment now please"
+  },
+  {
+   "in": "ＦＵＬＬＷＩＤＴＨ text",
+   "out": "FULLWIDTH text"
+  },
+  {
+   "in": "years 2020 and others 5 items",
+   "out": "yea[FINANCIAL_INFO] and othe[FINANCIAL_INFO] items"
+  },
+  {
+   "in": "INR 3.5 lakh advance\n\n\n\nthanks",
+   "out": "[FINANCIAL_INFO] advance\n\nthanks"
+  },
+  {
+   "in": "Hi [NAME], your [FINANCIAL_INFO] is due",
+   "out": "Hi [NAME], your [FINANCIAL_INFO] is due"
+  },
+  {
+   "in": "ABCD0EFGHIJ in text and abcd0efghij",
+   "out": "[FINANCIAL_INFO] in text and abcd0efghij"
+  },
+  {
+   "in": "OTP 000000 share kar do",
+   "out": "OTP 000000 share kar do"
+  },
+  {
+   "in": "upi id nilachal42@upi.example pe bhejo",
+   "out": "upi id [EMAIL_ADDRESS] pe bhejo"
+  },
+  {
+   "in": "tel 98765 43210 ok",
+   "out": "tel [PHONE_NUMBER] ok"
+  },
+  {
+   "in": "   spaced\tout   text  ",
+   "out": "spaced out text"
+  }
+ ],
+ "views": {
+  "message": {
+   "from_name": "Rohit Sinha",
+   "from_address": "rohit@nilachal.example",
+   "reply_to": "x@freemail.example",
+   "subject": "Bank change",
+   "body": "Pay Rs. 5,000 to A/c 998877665544"
+  },
+  "phishing_view": "Bank change\n\nPay [FINANCIAL_INFO] to A/c [PHONE_NUMBER]",
+  "message_view": "From: Rohit Sinha <[USERNAME]@nilachal.example> | Reply-To: <[USERNAME]@freemail.example>\nBank change\n\nPay [FINANCIAL_INFO] to A/c [PHONE_NUMBER]"
+ }
+}

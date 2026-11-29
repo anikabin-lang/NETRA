@@ -1,0 +1,21 @@
+{
+  "run_name": "netra-bec-v2-multitask-xlmr",
+  "status": "Prepared, not run. Needs human gold (taxonomy v2). See ml/EXPERIMENT_PLAN.md",
+  "model_name": "FacebookAI/xlm-roberta-base",
+  "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "heads": ["intent", "indicators"],
+  "data_file": "gold/work/pool-v2.jsonl",
+  "output_dir": "artifacts/netra-bec-v2-multitask-xlmr",
+  "synthetic_dev_weight": 0.0,
+  "indicator_loss_weight": 1.0,
+  "max_length": 256,
+  "batch_size": 8,
+  "learning_rate": 2e-5,
+  "weight_decay": 0.01,
+  "epochs": 5,
+  "max_grad_norm": 1.0,
+  "seed": 42,
+  "device": "auto",
+  "smoke_records": 16,
+  "smoke_steps": 2
+}

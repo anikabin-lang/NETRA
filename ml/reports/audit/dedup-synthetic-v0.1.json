@@ -1,0 +1,9 @@
+{
+  "records": 2395,
+  "threshold": 0.8,
+  "near_duplicate_pairs_total": 1841,
+  "near_duplicate_pairs_cross_split": 0,
+  "cross_split_examples": [],
+  "exact_duplicate_groups_total": 61,
+  "exact_duplicate_groups_cross_split": 0
+}

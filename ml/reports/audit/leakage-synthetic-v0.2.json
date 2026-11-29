@@ -1,0 +1,28 @@
+{
+  "records": 2585,
+  "folds": {
+    "train": 2045,
+    "validation": 180,
+    "test": 360
+  },
+  "group_keys": {
+    "scenario_family": {
+      "values": 64,
+      "values_crossing_folds": 0,
+      "examples": {}
+    },
+    "template_id": {
+      "values": 64,
+      "values_crossing_folds": 0,
+      "examples": {}
+    }
+  },
+  "near_duplicates": {
+    "threshold": 0.8,
+    "pairs_total": 2276,
+    "pairs_crossing_folds": 0,
+    "exact_groups_crossing_folds": 0,
+    "examples": []
+  },
+  "leakage_found": false
+}

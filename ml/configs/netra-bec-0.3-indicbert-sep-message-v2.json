@@ -1,0 +1,38 @@
+{
+  "version": "0.3.0-sep",
+  "data_dir": "data/netra-bec-v3",
+  "max_len_phishing": 192,
+  "max_len_message": 160,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "lr_encoder": 3e-05,
+  "lr_heads": 0.001,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.03,
+  "max_grad_norm": 1.0,
+  "epochs": 3,
+  "seed": 42,
+  "device": "auto",
+  "log_every": 25,
+  "phishing_train_limit": 6000,
+  "phishing_validation_limit": 1500,
+  "intent_repeat": 4,
+  "loss_weights": {
+    "phishing": 1.0,
+    "intent": 1.0,
+    "indicators": 1.0
+  },
+  "backbone": "ai4bharat/IndicBERTv2-MLM-only",
+  "revision": "8598f13fe52443bc3fc054fcd665944560145b5c",
+  "heads": [
+    "intent",
+    "indicators"
+  ],
+  "run_name": "netra-bec-0.3-indicbert-sep-message-v2",
+  "output_dir": "artifacts/netra-bec-0.3-indicbert-sep-message-v2",
+  "status": "Encoder comparison: IndicBERT v2 separate message model, same data/budget as XLM-R sep-message-v2",
+  "fixed_padding": true,
+  "min_free_memory_pct": 18,
+  "checkpoint_every": 150,
+  "save_optimizer": false
+}

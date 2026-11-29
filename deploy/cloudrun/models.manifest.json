@@ -1,0 +1,39 @@
+{
+  "schema": "netra.model-manifest.v1",
+  "note": "Pinned runtime model artefacts for the Cloud Run deployment. Weights are stored in a PRIVATE Cloud Storage bucket (never in Git, never public) and verified by checksum before loading.",
+  "bucket_layout": "gs://${MODEL_BUCKET}/<path>",
+  "models": [
+    {
+      "id": "netra-bec",
+      "version": "0.3.2",
+      "registry_status": "evaluated",
+      "registry_note": "Advisory only. Not Adopted (D-039, D-044): outputs never enter RiskInputs or approvals.",
+      "path": "netra-bec/0.3.2/",
+      "mount": "/models/netra-bec/0.3.2",
+      "backbone": "FacebookAI/xlm-roberta-base",
+      "backbone_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "tokenizer": "XLMRobertaTokenizer (tokenizer.json from the backbone revision above)",
+      "preprocessing": "netra-text-1",
+      "label_schema": { "file": "labels.json", "heads": ["phishing", "intent", "indicators"], "taxonomy": "ml/NETRA_ML_TAXONOMY.md (v2)" },
+      "runtime_check": "worker refuses to load unless manifest.onnx_sha256 equals NETRA_BEC_EXPECTED_SHA256 and the ONNX file hashes to it",
+      "files": {
+        "model.onnx": "0e0517b66d4d4d0c94610210ef5df93d25c867b310a2e259f4592e4352a57717",
+        "manifest.json": "93367590c926c0e869f55d57d84aa1252096643b95515a638695fb44c9e5537b",
+        "tokenizer.json": "43eb3cda951c76c52c8658bf6a75520fc52a9c0f0183f12fda73855b4f59caed",
+        "tokenizer_config.json": "04880b6cff2abdd24718e6425cf4c367e9b4ed341f7f9c5b40587cccd5893e69",
+        "labels.json": "4f5aa1b208f122ef68d3eb728fac3315b8ae3aab02c35d2d58b0d67bfd193219"
+      },
+      "size_bytes": { "model.onnx": 1111624981, "tokenizer.json": 17098351 }
+    },
+    {
+      "id": "paddleocr",
+      "version": "3.7.0",
+      "engine": "paddleocr==3.7.0, paddlepaddle==3.3.1 (ml/doc/requirements.txt)",
+      "models": ["PP-OCRv5_mobile_det", "en_PP-OCRv5_mobile_rec", "devanagari_PP-OCRv5_mobile_rec", "PP-LCNet_x1_0_doc_ori"],
+      "path": "paddleocr/3.7.0/",
+      "mount": "/models/paddleocr/3.7.0",
+      "runtime_check": "worker stages only the listed files into its cache and verifies each SHA-256 before serving",
+      "checksums_file": "deploy/cloudrun/models/paddleocr.sha256"
+    }
+  ]
+}

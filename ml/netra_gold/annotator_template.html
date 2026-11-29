@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>NFMD Annotator</title>
+<style>
+:root{--bg:#fafaf9;--fg:#1c1917;--muted:#57534e;--card:#fff;--line:#d6d3d1;--accent:#1d4ed8;--warn:#b45309;--ok:#15803d}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1917;--fg:#f5f5f4;--muted:#a8a29e;--card:#292524;--line:#44403c;--accent:#93c5fd;--warn:#fbbf24;--ok:#86efac}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+h2{font-size:14px;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font:13px/1.45 ui-monospace,monospace}
+fieldset{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;padding:6px 10px}
+legend{font-weight:600;font-size:13px}
+label{display:inline-flex;gap:4px;margin:2px 10px 2px 0;font-size:13px;align-items:center}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:2px 0}
+.warn{color:var(--warn);font-size:13px}
+.ok{color:var(--ok);font-size:13px}
+#nav{display:flex;flex-wrap:wrap;gap:4px;padding:0 16px}
+#nav button{min-width:34px;padding:2px 6px;font-size:12px}
+#nav button.done{border-color:var(--ok);color:var(--ok)}
+#nav button.cur{outline:2px solid var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+textarea{width:100%;box-sizing:border-box}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid var(--line);padding:3px 5px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<header>
+  <strong id="title">NFMD annotator (taxonomy v2)</strong>
+  <label id="fileWrap">Tasks JSONL <input type="file" id="file" accept=".jsonl,.json"></label>
+  <label>Annotator ID <input id="ann" size="14" placeholder="pseudonymous ID"></label>
+  <span id="pos"></span>
+  <button id="prev">Prev</button><button id="next">Next</button>
+  <button class="primary" id="dl">Download submission</button>
+</header>
+<p class="warn" style="padding:0 16px">Offline tool. Fictional data only. Work alone; do not discuss answers before submitting. Machine-proposed labels are never shown. Label the TEXT for intent and indicators; use the CONTEXT for anomalies and case assessment. Your work is saved in this browser; download the submission when every record is complete.</p>
+<div id="nav"></div>
+<p id="missing" class="warn" style="padding:0 16px"></p>
+<main>
+  <section><h2>Message</h2><div id="meta"></div><pre id="body"></pre><h2 style="margin-top:12px">Business context</h2><pre id="ctx"></pre><div id="reviews"></div></section>
+  <section><h2 id="formTitle">Labels</h2><form id="form"></form></section>
+</main>
+<script>
+"use strict";
+const TAX = __TAXONOMY__;
+const PACKET = __PACKET__;  // null in the generic tool; {packet_id, mode, reviewer_id, tasks} in a packet
+const ID_RE = /^(?:[A-Z][0-9]{1,3}|(?:REVIEWER|ADJUDICATOR|ANNOTATOR)_[0-9]{2,3})$/;
+let tasks = [], i = 0, labels = {};
+const annEl = document.getElementById("ann");
+const key = () => "nfmd-v2:" + (PACKET ? PACKET.packet_id : "generic") + ":" + (annEl.value || "?");
+function el(tag, attrs = {}, text) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text !== undefined) e.textContent = text; return e; }
+function load() { try { labels = JSON.parse(localStorage.getItem(key()) || "{}"); } catch (e) { labels = {}; } }
+function persist() { try { localStorage.setItem(key(), JSON.stringify(labels)); } catch (e) {} }
+function group(title, items, type, name) {
+  const fs = el("fieldset"); fs.append(el("legend", {}, title));
+  for (const it of items) { const l = el("label", { title: it.desc || "" }); const inp = el("input", { type, name, value: it.id }); l.append(inp, document.createTextNode(it.id)); fs.append(l); }
+  return fs;
+}
+function buildForm() {
+  const f = document.getElementById("form"); f.replaceChildren();
+  f.append(group("A. Intent (one, from text)", TAX.intents, "radio", "intent"));
+  f.append(group("B. Manipulation indicators (zero or more, from text)", TAX.indicators, "checkbox", "indicators"));
+  const fs = el("fieldset"); fs.append(el("legend", {}, "C. Context anomalies (from business context; every row required)"));
+  for (const a of TAX.context_anomalies) { const r = el("div", { class: "row", title: a.desc }); r.append(el("span", {}, a.id)); const s = el("select", { name: "ctx:" + a.id }); s.append(el("option", { value: "" }, "-")); for (const v of TAX.context_anomaly_values) s.append(el("option", { value: v }, v)); r.append(s); fs.append(r); }
+  f.append(fs);
+  f.append(group("Case assessment (text + context)", TAX.case_assessments, "radio", "case_assessment"));
+  f.append(group("Scenario", TAX.scenarios, "radio", "scenario"));
+  f.append(group("Was the context sufficient?", [{ id: "yes" }, { id: "no" }], "radio", "context_sufficient"));
+  f.append(el("textarea", { name: "notes", rows: 2, placeholder: "Short rationale (no real names or data)" }));
+  const u = el("label"); u.append(el("input", { type: "checkbox", name: "unclear_flag", value: "1" }), document.createTextNode("The instructions were unclear for this record"));
+  f.append(u);
+  f.append(el("textarea", { name: "unclear_note", rows: 2, placeholder: "What was unclear? (required if flagged)" }));
+  f.addEventListener("change", save); f.addEventListener("input", save);
+}
+function current() {
+  const f = document.getElementById("form"), fd = new FormData(f), ca = {};
+  for (const a of TAX.context_anomalies) ca[a.id] = fd.get("ctx:" + a.id) || "";
+  return { id: tasks[i].id, intent: fd.get("intent") || "", indicators: fd.getAll("indicators"), context_anomalies: ca,
+    case_assessment: fd.get("case_assessment") || "", scenario: fd.get("scenario") || "",
+    context_sufficient: fd.get("context_sufficient") === "yes" ? true : fd.get("context_sufficient") === "no" ? false : null,
+    notes: fd.get("notes") || "", unclear_flag: fd.get("unclear_flag") === "1", unclear_note: fd.get("unclear_note") || "" };
+}
+function missingFields(l) {
+  if (!l) return ["everything"];
+  const m = [];
+  if (!l.intent) m.push("intent");
+  if (!l.case_assessment) m.push("case_assessment");
+  if (!l.scenario) m.push("scenario");
+  if (l.context_sufficient === null) m.push("context_sufficient");
+  for (const [k, v] of Object.entries(l.context_anomalies)) if (!v) m.push("ctx:" + k);
+  if (l.indicators.includes("insufficient_evidence") && l.indicators.length > 1) m.push("insufficient_evidence must be the only indicator");
+  if (l.unclear_flag && !l.unclear_note.trim()) m.push("unclear_note");
+  return m;
+}
+function save() { if (!tasks.length) return; labels[tasks[i].id] = current(); persist(); render(false); }
+function renderReviews(t) {
+  const box = document.getElementById("reviews"); box.replaceChildren();
+  if (!t.reviews) return;
+  box.append(el("h2", { style: "margin-top:12px" }, "Independent reviews (read-only)"));
+  const tb = el("table"), hr = el("tr"); hr.append(el("th", {}, "head"));
+  for (const r of t.reviews) hr.append(el("th", {}, r.label));
+  tb.append(hr);
+  const heads = ["intent", "indicators", "case_assessment", "scenario", "context_sufficient", ...TAX.context_anomalies.map(a => "ctx:" + a.id), "notes", "unclear_note"];
+  for (const h of heads) {
+    const vals = t.reviews.map(r => h.startsWith("ctx:") ? r.context_anomalies[h.slice(4)] : Array.isArray(r[h]) ? r[h].slice().sort().join(", ") : String(r[h] ?? ""));
+    const tr = el("tr"); tr.append(el("td", {}, (vals.every(v => v === vals[0]) ? "" : "≠ ") + h));
+    for (const v of vals) tr.append(el("td", {}, v)); tb.append(tr);
+  }
+  box.append(tb);
+}
+function render(fill = true) {
+  const t = tasks[i]; if (!t) return;
+  const m = t.message || {};
+  const meta = document.getElementById("meta"); meta.replaceChildren();
+  for (const [k, v] of [["record", `${i + 1} of ${tasks.length}`], ["id", t.id], ["language", t.language], ["channel", t.channel], ["from", (m.from_name || "") + " <" + (m.from_address || "") + ">"], ["reply-to", m.reply_to || "-"], ["subject", m.subject || "-"]]) { const r = el("div", { class: "row" }); r.append(el("span", {}, k), el("strong", {}, String(v))); meta.append(r); }
+  document.getElementById("body").textContent = m.body || "";
+  document.getElementById("ctx").textContent = JSON.stringify(t.context, null, 2);
+  renderReviews(t);
+  // Update the navigator in place: rebuilding it while a click is in progress (blur -> change -> save)
+  // would swallow that click.
+  const nav = document.getElementById("nav");
+  if (nav.children.length !== tasks.length) {
+    nav.replaceChildren();
+    tasks.forEach((x, k) => { const b = el("button", { type: "button", "data-k": k }, String(k + 1)); b.onclick = () => { i = k; render(); }; nav.append(b); });
+  }
+  tasks.forEach((x, k) => { nav.children[k].className = (missingFields(labels[x.id]).length ? "" : "done") + (k === i ? " cur" : ""); });
+  const done = tasks.filter(x => !missingFields(labels[x.id]).length).length;
+  document.getElementById("pos").textContent = `complete ${done} / ${tasks.length}`;
+  const miss = missingFields(labels[t.id]);
+  const mEl = document.getElementById("missing");
+  mEl.textContent = miss.length ? "This record still needs: " + miss.join(", ") : "This record is complete.";
+  mEl.className = miss.length ? "warn" : "ok";
+  if (!fill) return;
+  const f = document.getElementById("form"); f.reset(); const l = labels[t.id]; if (!l) return;
+  for (const e of f.elements) {
+    if (["intent", "case_assessment", "scenario"].includes(e.name)) e.checked = l[e.name] === e.value;
+    else if (e.name === "indicators") e.checked = l.indicators.includes(e.value);
+    else if (e.name === "context_sufficient") e.checked = (l.context_sufficient === true && e.value === "yes") || (l.context_sufficient === false && e.value === "no");
+    else if (e.name.startsWith("ctx:")) e.value = l.context_anomalies[e.name.slice(4)] || "";
+    else if (e.name === "notes" || e.name === "unclear_note") e.value = l[e.name] || "";
+    else if (e.name === "unclear_flag") e.checked = !!l.unclear_flag;
+  }
+}
+function setTasks(list) {
+  tasks = list.map(t => ({ id: t.id, language: t.language, channel: t.channel, message: t.message, context: t.context, reviews: t.reviews }));
+  load(); i = 0; render();
+}
+document.getElementById("file").addEventListener("change", async ev => {
+  const text = await ev.target.files[0].text();
+  setTasks(text.split("\n").filter(s => s.trim()).map(s => JSON.parse(s)));
+});
+annEl.addEventListener("change", () => { load(); render(); });
+document.getElementById("prev").onclick = () => { if (i > 0) { i--; render(); } };
+document.getElementById("next").onclick = () => { if (i < tasks.length - 1) { i++; render(); } };
+document.getElementById("dl").onclick = () => {
+  const ann = annEl.value;
+  if (!ID_RE.test(ann)) { alert("Set your assigned pseudonymous annotator ID"); return; }
+  const incomplete = tasks.map((x, k) => [k + 1, missingFields(labels[x.id])]).filter(([, m]) => m.length);
+  if (incomplete.length) { alert("Not downloaded. Incomplete records: " + incomplete.map(([k]) => k).join(", ")); document.getElementById("missing").textContent = "Incomplete records: " + incomplete.map(([k, m]) => k + " (" + m.join(", ") + ")").join("; "); return; }
+  const pid = PACKET ? PACKET.packet_id : null;
+  const rows = tasks.map(x => Object.assign({ annotator_id: ann, packet_id: pid }, labels[x.id]));
+  const blob = new Blob(rows.map(r => JSON.stringify(r) + "\n"), { type: "application/x-ndjson" });
+  const name = (PACKET && PACKET.mode === "adjudicate" ? "adjudication-" : "submission-") + ann + ".jsonl";
+  const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove();
+};
+buildForm();
+if (PACKET) {
+  document.getElementById("fileWrap").hidden = true;
+  annEl.value = PACKET.reviewer_id; annEl.readOnly = true;
+  document.getElementById("title").textContent = (PACKET.mode === "adjudicate" ? "NFMD adjudication · " : "NFMD review · ") + PACKET.packet_id;
+  if (PACKET.mode === "adjudicate") document.getElementById("formTitle").textContent = "Your adjudicated decision";
+  setTasks(PACKET.tasks);
+}
+</script>
+</body>
+</html>

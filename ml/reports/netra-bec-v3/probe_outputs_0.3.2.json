@@ -1,0 +1,197 @@
+{
+ "origin": "manual probes, Claude-written, unlabelled; outputs shown, not scored",
+ "model": "netra-bec 0.3.2 via worker",
+ "results": [
+  {
+   "id": "probe-01",
+   "lang": "en",
+   "phishing": [
+    "benign",
+    0.1077
+   ],
+   "intent": [
+    "supplier_bank_detail_change",
+    1
+   ],
+   "indicators": [
+    "suspicious_payment_redirection"
+   ],
+   "ms": 411
+  },
+  {
+   "id": "probe-02",
+   "lang": "hi-Latn",
+   "phishing": [
+    "benign",
+    0
+   ],
+   "intent": [
+    "executive_payment_instruction",
+    0.966
+   ],
+   "indicators": [
+    "executive_impersonation",
+    "artificial_urgency",
+    "secrecy_or_approval_bypass"
+   ],
+   "ms": 290
+  },
+  {
+   "id": "probe-03",
+   "lang": "en",
+   "phishing": [
+    "benign",
+    0
+   ],
+   "intent": [
+    "general_business_communication",
+    0.8492
+   ],
+   "indicators": [],
+   "ms": 209
+  },
+  {
+   "id": "probe-04",
+   "lang": "hi",
+   "phishing": [
+    "benign",
+    0.803
+   ],
+   "intent": [
+    "credential_request",
+    1
+   ],
+   "indicators": [
+    "authority_pressure",
+    "artificial_urgency",
+    "credential_harvesting"
+   ],
+   "ms": 194
+  },
+  {
+   "id": "probe-05",
+   "lang": "en",
+   "phishing": [
+    "benign",
+    0
+   ],
+   "intent": [
+    "executive_payment_instruction",
+    0.9738
+   ],
+   "indicators": [],
+   "ms": 293
+  },
+  {
+   "id": "probe-06",
+   "lang": "en",
+   "phishing": [
+    "benign",
+    0.0001
+   ],
+   "intent": [
+    "invoice_submission",
+    0.9879
+   ],
+   "indicators": [
+    "suspicious_domain_or_sender_identity"
+   ],
+   "ms": 239
+  },
+  {
+   "id": "probe-07",
+   "lang": "hi-Latn",
+   "phishing": [
+    "benign",
+    0.0062
+   ],
+   "intent": [
+    "other_unknown",
+    1
+   ],
+   "indicators": [
+    "insufficient_evidence"
+   ],
+   "ms": 18
+  },
+  {
+   "id": "probe-08",
+   "lang": "en",
+   "phishing": [
+    "phishing",
+    0.9996
+   ],
+   "intent": [
+    "supplier_bank_detail_change",
+    0.9845
+   ],
+   "indicators": [
+    "suspicious_payment_redirection"
+   ],
+   "ms": 164
+  },
+  {
+   "id": "probe-09",
+   "lang": "en",
+   "phishing": [
+    "benign",
+    0
+   ],
+   "intent": [
+    "executive_payment_instruction",
+    0.9011
+   ],
+   "indicators": [
+    "executive_impersonation",
+    "artificial_urgency",
+    "secrecy_or_approval_bypass",
+    "suspicious_domain_or_sender_identity"
+   ],
+   "ms": 256
+  },
+  {
+   "id": "probe-10",
+   "lang": "hi-Latn",
+   "phishing": [
+    "benign",
+    0.4999
+   ],
+   "intent": [
+    "supplier_bank_detail_change",
+    1
+   ],
+   "indicators": [
+    "suspicious_payment_redirection"
+   ],
+   "ms": 160
+  },
+  {
+   "id": "probe-11",
+   "lang": "en",
+   "phishing": [
+    "benign",
+    0.0174
+   ],
+   "intent": [
+    "new_supplier_registration",
+    1
+   ],
+   "indicators": [],
+   "ms": 227
+  },
+  {
+   "id": "probe-12",
+   "lang": "hi",
+   "phishing": [
+    "benign",
+    0.0014
+   ],
+   "intent": [
+    "invoice_submission",
+    0.9395
+   ],
+   "indicators": [],
+   "ms": 106
+  }
+ ]
+}

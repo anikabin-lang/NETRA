@@ -1,0 +1,45 @@
+{
+  "version": "0.3.2",
+  "data_dir": "data/netra-bec-v3",
+  "max_len_phishing": 192,
+  "max_len_message": 160,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "lr_encoder": 2e-05,
+  "lr_heads": 0.002,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.05,
+  "max_grad_norm": 1.0,
+  "epochs": 4,
+  "seed": 42,
+  "device": "auto",
+  "log_every": 25,
+  "phishing_train_limit": 6000,
+  "phishing_validation_limit": 1500,
+  "intent_repeat": 4,
+  "loss_weights": {
+    "phishing": 1.0,
+    "intent": 1.0,
+    "indicators": 1.0
+  },
+  "backbone": "FacebookAI/xlm-roberta-base",
+  "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "heads": [
+    "phishing",
+    "intent",
+    "indicators"
+  ],
+  "run_name": "netra-bec-0.3.2-xlmr-shared-r3",
+  "output_dir": "artifacts/netra-bec-0.3.2-xlmr-shared-r3",
+  "status": "r2 encoder + phishing head frozen; intent/indicator heads retrained on corrected netra-aug-1.1 labels",
+  "init_from": "artifacts/netra-bec-0.3.1-xlmr-shared-r2/model.safetensors",
+  "fixed_padding": true,
+  "min_free_memory_pct": 18,
+  "checkpoint_every": 150,
+  "save_optimizer": false,
+  "encoder_frozen": true,
+  "train_tasks": [
+    "intent",
+    "indicators"
+  ]
+}

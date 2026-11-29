@@ -1,0 +1,32 @@
+{
+  "scam_type": {
+    "type": "choice",
+    "instructions": "Which pattern best describes this business communication?",
+    "criteria": {
+      "legitimate_business": "ordinary business correspondence with no risky request",
+      "supplier_impersonation": "pretends to be a known supplier to change contact channel or obtain business information",
+      "payment_redirection": "asks to pay to new or different bank account or UPI details",
+      "invoice_fraud": "fake, duplicate, altered or unordered invoice or inflated amount",
+      "executive_impersonation": "pretends to be a company executive demanding an urgent confidential payment",
+      "credential_phishing": "tries to obtain passwords, OTPs or login details, often via a link"
+    }
+  },
+  "suspiciousness": {
+    "type": "score",
+    "instructions": "How suspicious is this message as a possible financial scam against the business?",
+    "criteria": [
+      "routine, no risk indicators",
+      "minor irregularity",
+      "suspicious, should be checked",
+      "highly suspicious, likely a fraud attempt"
+    ]
+  },
+  "needs_verification": {
+    "type": "noul",
+    "instructions": "Before acting on this message, should the business independently verify it with the sender through a known contact, because it requests money, changed payment details, credentials or confidential information?"
+  },
+  "ambiguous": {
+    "type": "noul",
+    "instructions": "Is the intent of this message unclear or ambiguous, so that a person should review it?"
+  }
+}

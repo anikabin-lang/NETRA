@@ -1,0 +1,29 @@
+W1128 22:54:49.893000 25416 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+{
+  "implementation": "official Python reference (rl_agent_api.RLAgent), PyTorch CPU",
+  "model_repo": "convaiinnovations/laya",
+  "model_revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+  "checkpoint": "multilingual/ (mmBERT-base encoder)",
+  "max_len": 1024,
+  "head_max_len": 256,
+  "temperatures": {
+    "by_type": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "by_options": {}
+  },
+  "calibration_note": "multilingual checkpoint ships unfitted temperatures [1,1,1]; probabilities are uncalibrated",
+  "torch": "2.15.0",
+  "threads": 4,
+  "split": "validation",
+  "n": 180,
+  "load_ms": 28272,
+  "peak_rss_mb": 5634.2,
+  "latency_ms": {
+    "p50": 339.1,
+    "p95": 409.0
+  },
+  "records_with_evidence_truncation": 0
+}

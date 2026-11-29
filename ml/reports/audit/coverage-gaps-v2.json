@@ -1,0 +1,310 @@
+{
+  "records": 318,
+  "label_basis": {
+    "proposed": 318
+  },
+  "minimums": {
+    "intent": 40,
+    "indicator_positive": 30,
+    "scenario": 25,
+    "language": 80,
+    "channel": 40,
+    "anomaly_present": 20,
+    "anomaly_not_assessable": 10,
+    "distinct_vendors": 30,
+    "max_share_per_vendor": 0.05
+  },
+  "intent": {
+    "invoice_submission": {
+      "have": 60,
+      "need_additional": 0
+    },
+    "payment_reminder": {
+      "have": 18,
+      "need_additional": 22
+    },
+    "supplier_bank_detail_change": {
+      "have": 90,
+      "need_additional": 0
+    },
+    "new_supplier_registration": {
+      "have": 16,
+      "need_additional": 24
+    },
+    "payment_approval_request": {
+      "have": 0,
+      "need_additional": 40
+    },
+    "urgent_payment_request": {
+      "have": 0,
+      "need_additional": 40
+    },
+    "executive_payment_instruction": {
+      "have": 38,
+      "need_additional": 2
+    },
+    "credential_request": {
+      "have": 22,
+      "need_additional": 18
+    },
+    "link_attachment_interaction": {
+      "have": 0,
+      "need_additional": 40
+    },
+    "general_business_communication": {
+      "have": 74,
+      "need_additional": 0
+    },
+    "other_unknown": {
+      "have": 0,
+      "need_additional": 40
+    }
+  },
+  "indicators": {
+    "supplier_impersonation": {
+      "have": 42,
+      "need_additional": 0
+    },
+    "executive_impersonation": {
+      "have": 22,
+      "need_additional": 8
+    },
+    "authority_pressure": {
+      "have": 44,
+      "need_additional": 0
+    },
+    "artificial_urgency": {
+      "have": 80,
+      "need_additional": 0
+    },
+    "secrecy_or_approval_bypass": {
+      "have": 22,
+      "need_additional": 8
+    },
+    "credential_harvesting": {
+      "have": 22,
+      "need_additional": 8
+    },
+    "suspicious_payment_redirection": {
+      "have": 112,
+      "need_additional": 0
+    },
+    "suspicious_domain_or_sender_identity": {
+      "have": 94,
+      "need_additional": 0
+    },
+    "unusual_payment_channel": {
+      "have": 0,
+      "need_additional": 30
+    },
+    "manipulated_invoice_details": {
+      "have": 0,
+      "need_additional": 30
+    },
+    "insufficient_evidence": {
+      "have": 0,
+      "need_additional": 30
+    }
+  },
+  "scenario": {
+    "legitimate_business": {
+      "have": 150,
+      "need_additional": 0
+    },
+    "supplier_impersonation": {
+      "have": 22,
+      "need_additional": 3
+    },
+    "payment_redirection": {
+      "have": 48,
+      "need_additional": 0
+    },
+    "invoice_fraud": {
+      "have": 36,
+      "need_additional": 0
+    },
+    "executive_impersonation": {
+      "have": 22,
+      "need_additional": 3
+    },
+    "credential_phishing": {
+      "have": 22,
+      "need_additional": 3
+    },
+    "fake_vendor_onboarding": {
+      "have": 0,
+      "need_additional": 25
+    },
+    "unusual_channel_payment": {
+      "have": 0,
+      "need_additional": 25
+    },
+    "insufficient_context": {
+      "have": 18,
+      "need_additional": 7
+    }
+  },
+  "language": {
+    "en": {
+      "have": 125,
+      "need_additional": 0
+    },
+    "hi-Latn": {
+      "have": 122,
+      "need_additional": 0
+    },
+    "hi": {
+      "have": 71,
+      "need_additional": 9
+    }
+  },
+  "channel": {
+    "email": {
+      "have": 298,
+      "need_additional": 0
+    },
+    "chat_message": {
+      "have": 20,
+      "need_additional": 20
+    },
+    "sms": {
+      "have": 0,
+      "need_additional": 40
+    },
+    "invoice_ocr": {
+      "have": 0,
+      "need_additional": 40
+    },
+    "screenshot_ocr": {
+      "have": 0,
+      "need_additional": 40
+    }
+  },
+  "case_assessment": {
+    "legitimate": 134,
+    "suspicious_needs_verification": 56,
+    "fraudulent": 110,
+    "insufficient_context": 18
+  },
+  "context_anomalies": {
+    "unknown_beneficiary": {
+      "present": 88,
+      "absent": 152,
+      "not_assessable": 78
+    },
+    "unverified_payment_method_change": {
+      "present": 64,
+      "absent": 176,
+      "not_assessable": 78
+    },
+    "vendor_record_mismatch": {
+      "present": 31,
+      "absent": 193,
+      "not_assessable": 94
+    },
+    "unusual_invoice_or_amount": {
+      "present": 16,
+      "absent": 38,
+      "not_assessable": 264
+    },
+    "duplicate_invoice": {
+      "present": 20,
+      "absent": 58,
+      "not_assessable": 240
+    },
+    "unusual_sender_domain": {
+      "present": 82,
+      "absent": 142,
+      "not_assessable": 94
+    },
+    "payment_behaviour_deviation": {
+      "present": 0,
+      "absent": 0,
+      "not_assessable": 318
+    }
+  },
+  "vendors": {
+    "distinct": 8,
+    "largest_named_share": 0.11,
+    "counts": {
+      "(no vendor record)": 78,
+      "nilgiri-packaging-co": 35,
+      "indus-fasteners": 35,
+      "vardhan-steel-traders": 33,
+      "godavari-chemicals": 31,
+      "sahyadri-logistics": 29,
+      "coromandel-paper-mills": 29,
+      "thar-textiles": 26,
+      "konark-electricals": 22
+    }
+  },
+  "sender_domains_distinct": 41,
+  "templates_distinct": 16,
+  "needs_more_context": {
+    "no_vendor_record": 94,
+    "no_invoice_record": 240,
+    "no_payment_history": 318,
+    "bank_change_without_verification_log": 16
+  },
+  "missing_entirely": {
+    "intent": [
+      "payment_approval_request",
+      "urgent_payment_request",
+      "link_attachment_interaction",
+      "other_unknown"
+    ],
+    "indicators": [
+      "unusual_payment_channel",
+      "manipulated_invoice_details",
+      "insufficient_evidence"
+    ],
+    "scenario": [
+      "fake_vendor_onboarding",
+      "unusual_channel_payment"
+    ],
+    "language": [],
+    "channel": [
+      "sms",
+      "invoice_ocr",
+      "screenshot_ocr"
+    ]
+  },
+  "below_minimum": {
+    "intent": [
+      "payment_reminder",
+      "new_supplier_registration",
+      "payment_approval_request",
+      "urgent_payment_request",
+      "executive_payment_instruction",
+      "credential_request",
+      "link_attachment_interaction",
+      "other_unknown"
+    ],
+    "indicators": [
+      "executive_impersonation",
+      "secrecy_or_approval_bypass",
+      "credential_harvesting",
+      "unusual_payment_channel",
+      "manipulated_invoice_details",
+      "insufficient_evidence"
+    ],
+    "scenario": [
+      "supplier_impersonation",
+      "executive_impersonation",
+      "credential_phishing",
+      "fake_vendor_onboarding",
+      "unusual_channel_payment",
+      "insufficient_context"
+    ],
+    "language": [
+      "hi"
+    ],
+    "channel": [
+      "chat_message",
+      "sms",
+      "invoice_ocr",
+      "screenshot_ocr"
+    ]
+  },
+  "sufficient_for_first_experiment": false
+}

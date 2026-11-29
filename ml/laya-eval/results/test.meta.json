@@ -1,0 +1,23 @@
+{
+  "package": "@receptron/laya",
+  "package_version": "0.2.0",
+  "onnxruntime_node": "1.31.1",
+  "model_repo": "receptron/laya-onnx",
+  "model_revision": "d42786bdff8a7550316339c5fbf8f46caa83ea1b",
+  "max_len": 512,
+  "head_max_len": 192,
+  "node": "v26.7.0",
+  "platform": "darwin/arm64",
+  "split": "test",
+  "data": "../data/netra-fraud-v0.1",
+  "n": 360,
+  "load_ms": 2891,
+  "peak_rss_mb": 1906,
+  "latency_ms": {
+    "p50": 1834.1,
+    "p95": 2585.5,
+    "max": 2836.1
+  },
+  "questions_per_call": 4,
+  "intra_op_threads": 4
+}

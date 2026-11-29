@@ -1,0 +1,27 @@
+{"event":"loaded","load_ms":2891,"rss_mb":1602,"rss_before_mb":62,"max_len":512,"head_max_len":192,"node":"v26.7.0"}
+{"event":"progress","done":50,"of":360,"rss_mb":1845}
+{"event":"progress","done":100,"of":360,"rss_mb":1874}
+{"event":"progress","done":150,"of":360,"rss_mb":1877}
+{"event":"progress","done":200,"of":360,"rss_mb":1881}
+{"event":"progress","done":250,"of":360,"rss_mb":1843}
+{"event":"progress","done":300,"of":360,"rss_mb":1834}
+{"event":"progress","done":350,"of":360,"rss_mb":1840}
+{"event":"done","package":"@receptron/laya","package_version":"0.2.0","onnxruntime_node":"1.31.1","model_repo":"receptron/laya-onnx","model_revision":"d42786bdff8a7550316339c5fbf8f46caa83ea1b","max_len":512,"head_max_len":192,"node":"v26.7.0","platform":"darwin/arm64","split":"test","data":"../data/netra-fraud-v0.1","n":360,"load_ms":2891,"peak_rss_mb":1906,"latency_ms":{"p50":1834.1,"p95":2585.5,"max":2836.1},"questions_per_call":4,"intra_op_threads":4}
+      695.88 real      2695.13 user        17.87 sys
+          1998553088  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              247480  page reclaims
+                 596  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  50  messages sent
+                  93  messages received
+                   0  signals received
+                 153  voluntary context switches
+             1954954  involuntary context switches
+      34921209648438  instructions retired
+       8141937077492  cycles elapsed
+          1916759032  peak memory footprint

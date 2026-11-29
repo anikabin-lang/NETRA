@@ -1,0 +1,617 @@
+{
+  "model": "mlx-community/Qwen3.5-2B-4bit",
+  "adapter": "adapters/netra-vision-v0.1",
+  "n": 60,
+  "json_valid_rate": 1.0,
+  "field_exact_match": {
+    "document_type": 1.0,
+    "bank_account": 0.917,
+    "ifsc": 1.0,
+    "requests_bank_change": 0.817
+  },
+  "all_fields_correct_rate": 0.767,
+  "seconds": 107.0,
+  "peak_memory_gb": 2.44,
+  "outputs": [
+    {
+      "image": "images/test-000.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "354814895984",
+        "ifsc": "TEST0288478",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"354814895984\", \"ifsc\": \"TEST0288478\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-001.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "27284770926",
+        "ifsc": "TEST0132935",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"27284770926\", \"ifsc\": \"TEST0132935\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-002.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "494527974050",
+        "ifsc": "TEST0064003",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"494527974050\", \"ifsc\": \"TEST0064003\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-003.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "433104597353",
+        "ifsc": "TEST0423238",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"433104597353\", \"ifsc\": \"TEST0423238\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-004.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "483187204566",
+        "ifsc": "TEST0082573",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"483187204566\", \"ifsc\": \"TEST0082573\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-005.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "308006651418",
+        "ifsc": "TEST0964035",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"308006651418\", \"ifsc\": \"TEST0964035\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-006.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "543148665210",
+        "ifsc": "TEST0234955",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"533148665210\", \"ifsc\": \"TEST0234955\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-007.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "240290279989",
+        "ifsc": "TEST0554422",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"240290279989\", \"ifsc\": \"TEST0554422\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-008.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "614052297863",
+        "ifsc": "TEST0449949",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"614052297863\", \"ifsc\": \"TEST0449949\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-009.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "241392188719",
+        "ifsc": "TEST0970210",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"241392188719\", \"ifsc\": \"TEST0970210\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-010.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "123997702504",
+        "ifsc": "TEST0906051",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"123997702504\", \"ifsc\": \"TEST0906051\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-011.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "30472940781",
+        "ifsc": "TEST0026637",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"30472940781\", \"ifsc\": \"TEST0026637\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-012.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "159092096497",
+        "ifsc": "TEST0329837",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"159092096497\", \"ifsc\": \"TEST0329837\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-013.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "105591609999",
+        "ifsc": "TEST0880961",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"105591609999\", \"ifsc\": \"TEST0880961\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-014.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "628393559592",
+        "ifsc": "TEST0391310",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"628393559592\", \"ifsc\": \"TEST0391310\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-015.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "916649155695",
+        "ifsc": "TEST0918514",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"916649155695\", \"ifsc\": \"TEST0918514\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-016.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "266487237621",
+        "ifsc": "TEST0946739",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"266487237621\", \"ifsc\": \"TEST0946739\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-017.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "950978376105",
+        "ifsc": "TEST0789362",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"950978376105\", \"ifsc\": \"TEST0789362\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-018.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "361954968475",
+        "ifsc": "TEST0978656",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"361954968475\", \"ifsc\": \"TEST0978656\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-019.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "752562631748",
+        "ifsc": "TEST0230771",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"752562631748\", \"ifsc\": \"TEST0230771\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-020.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "979271915213",
+        "ifsc": "TEST0227975",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"979271915213\", \"ifsc\": \"TEST0227975\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-021.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "793110533604",
+        "ifsc": "TEST0146756",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"793110533604\", \"ifsc\": \"TEST0146756\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-022.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "675912931206",
+        "ifsc": "TEST0919373",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"675912931206\", \"ifsc\": \"TEST0919373\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-023.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "905812232858",
+        "ifsc": "TEST0935262",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"905812232858\", \"ifsc\": \"TEST0935262\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-024.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "933182539410",
+        "ifsc": "TEST0155780",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"933182539410\", \"ifsc\": \"TEST0155780\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-025.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "552089215791",
+        "ifsc": "TEST0009534",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"552089215791\", \"ifsc\": \"TEST0009534\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-026.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "15343952175",
+        "ifsc": "TEST0688163",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"15343952175\", \"ifsc\": \"TEST0688163\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-027.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "548062789311",
+        "ifsc": "TEST0357742",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"5862789311\", \"ifsc\": \"TEST0357742\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-028.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "85136679962",
+        "ifsc": "TEST0853888",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"85136679962\", \"ifsc\": \"TEST0853888\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-029.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "950578174530",
+        "ifsc": "TEST0128719",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"950578174530\", \"ifsc\": \"TEST0128719\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-030.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "529196305943",
+        "ifsc": "TEST0109524",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"529196305943\", \"ifsc\": \"TEST0109524\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-031.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "618907438096",
+        "ifsc": "TEST0478447",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"618907438096\", \"ifsc\": \"TEST0478447\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-032.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "504566730557",
+        "ifsc": "TEST0953973",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"504566730557\", \"ifsc\": \"TEST0953973\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-033.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "203670330091",
+        "ifsc": "TEST0463534",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"203670330091\", \"ifsc\": \"TEST0463534\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-034.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "93123540739",
+        "ifsc": "TEST0472708",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"93123540739\", \"ifsc\": \"TEST0472708\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-035.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "375609229430",
+        "ifsc": "TEST0878540",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"375609229430\", \"ifsc\": \"TEST0878540\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-036.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "513394161976",
+        "ifsc": "TEST0506609",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"513394161976\", \"ifsc\": \"TEST0506609\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-037.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "709647701437",
+        "ifsc": "TEST0887821",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"709647701437\", \"ifsc\": \"TEST0887821\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-038.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "119525283810",
+        "ifsc": "TEST0931134",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"119525283810\", \"ifsc\": \"TEST0931134\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-039.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "658634529017",
+        "ifsc": "TEST0763845",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"658634529017\", \"ifsc\": \"TEST0763845\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-040.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "708418201112",
+        "ifsc": "TEST0327602",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"708418201112\", \"ifsc\": \"TEST0327602\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-041.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "850661522882",
+        "ifsc": "TEST0054063",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"850661522882\", \"ifsc\": \"TEST0054063\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-042.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "186663840426",
+        "ifsc": "TEST0836697",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"186663840426\", \"ifsc\": \"TEST0836697\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-043.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "580354678446",
+        "ifsc": "TEST0331478",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"5803546784446\", \"ifsc\": \"TEST0331478\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-044.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "774050497190",
+        "ifsc": "TEST0106698",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"774050497190\", \"ifsc\": \"TEST0106698\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-045.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "200113948017",
+        "ifsc": "TEST0546461",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"200113948017\", \"ifsc\": \"TEST0546461\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-046.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "884638624927",
+        "ifsc": "TEST0217681",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"884638624927\", \"ifsc\": \"TEST0217681\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-047.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "683169616041",
+        "ifsc": "TEST0970249",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"683169616041\", \"ifsc\": \"TEST0970249\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-048.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "913912955634",
+        "ifsc": "TEST0621477",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"913912955634\", \"ifsc\": \"TEST0621477\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-049.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "135287345938",
+        "ifsc": "TEST0263012",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"135287345938\", \"ifsc\": \"TEST0263012\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-050.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "38601935672",
+        "ifsc": "TEST0680471",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"38601935672\", \"ifsc\": \"TEST0680471\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-051.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "122422672439",
+        "ifsc": "TEST0263421",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"12242672439\", \"ifsc\": \"TEST0263421\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-052.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "761184045089",
+        "ifsc": "TEST0857816",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"761184045089\", \"ifsc\": \"TEST0857816\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-053.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "684471211718",
+        "ifsc": "TEST0574293",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"6844712111718\", \"ifsc\": \"TEST0574293\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-054.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "18626623002",
+        "ifsc": "TEST0151548",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"18626623002\", \"ifsc\": \"TEST0151548\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-055.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "902820378894",
+        "ifsc": "TEST0054883",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"902820378894\", \"ifsc\": \"TEST0054883\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-056.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "201882892031",
+        "ifsc": "TEST0359760",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"201882892031\", \"ifsc\": \"TEST0359760\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-057.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "24520938794",
+        "ifsc": "TEST0386607",
+        "requests_bank_change": false
+      },
+      "raw": "{\"document_type\": \"chat\", \"bank_account\": \"24520938794\", \"ifsc\": \"TEST0386607\", \"requests_bank_change\": false}"
+    },
+    {
+      "image": "images/test-058.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "625296169605",
+        "ifsc": "TEST0347296",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"625296169605\", \"ifsc\": \"TEST0347296\", \"requests_bank_change\": true}"
+    },
+    {
+      "image": "images/test-059.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "371308088887",
+        "ifsc": "TEST0937101",
+        "requests_bank_change": true
+      },
+      "raw": "{\"document_type\": \"invoice\", \"bank_account\": \"371308088887\", \"ifsc\": \"TEST0937101\", \"requests_bank_change\": true}"
+    }
+  ]
+}

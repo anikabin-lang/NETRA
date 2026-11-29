@@ -1,0 +1,23 @@
+{
+  "run_name": "netra-bec-v2-separate-intent-indicbert",
+  "status": "Prepared, not run. Needs human gold (taxonomy v2). See ml/EXPERIMENT_PLAN.md",
+  "model_name": "ai4bharat/IndicBERTv2-MLM-only",
+  "revision": "8598f13fe52443bc3fc054fcd665944560145b5c",
+  "heads": [
+    "intent"
+  ],
+  "data_file": "gold/work/pool-v2.jsonl",
+  "output_dir": "artifacts/netra-bec-v2-separate-intent-indicbert",
+  "synthetic_dev_weight": 0.0,
+  "indicator_loss_weight": 1.0,
+  "max_length": 256,
+  "batch_size": 8,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "epochs": 5,
+  "max_grad_norm": 1.0,
+  "seed": 42,
+  "device": "auto",
+  "smoke_records": 16,
+  "smoke_steps": 2
+}

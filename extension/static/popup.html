@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>NETRA</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>NETRA</h1>
+      <p class="muted">Financial scam prevention</p>
+    </header>
+
+    <section>
+      <h2>Backend</h2>
+      <p id="status" data-state="pending">Checking backend…</p>
+      <button id="refresh" type="button">Refresh</button>
+    </section>
+
+    <section>
+      <h2>Selected text</h2>
+      <p id="selection" class="muted">Select text on a page, then read it here. Nothing is sent to NETRA yet.</p>
+      <button id="read-selection" type="button">Read selection</button>
+    </section>
+
+    <details>
+      <summary>Settings</summary>
+      <form id="settings">
+        <label for="api-url">API base URL</label>
+        <input id="api-url" name="api-url" type="url" required autocomplete="off" spellcheck="false" />
+        <button type="submit">Save</button>
+        <p id="settings-msg" class="muted" role="status"></p>
+      </form>
+    </details>
+  </body>
+</html>

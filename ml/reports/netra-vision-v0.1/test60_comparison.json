@@ -1,0 +1,254 @@
+{
+  "n_images": 60,
+  "fields": {
+    "document_type": {
+      "base_only_correct": 0,
+      "adapter_only_correct": 31,
+      "mcnemar_p": 0.0
+    },
+    "bank_account": {
+      "base_only_correct": 5,
+      "adapter_only_correct": 0,
+      "mcnemar_p": 0.0625
+    },
+    "ifsc": {
+      "base_only_correct": 0,
+      "adapter_only_correct": 28,
+      "mcnemar_p": 0.0
+    },
+    "requests_bank_change": {
+      "base_only_correct": 1,
+      "adapter_only_correct": 9,
+      "mcnemar_p": 0.0215
+    }
+  },
+  "all_fields": {
+    "all_fields": {
+      "base_only_correct": 1,
+      "adapter_only_correct": 30,
+      "mcnemar_p": 0.0
+    }
+  },
+  "base": {
+    "json_valid_rate": 1.0,
+    "all_fields_correct_rate": 0.283,
+    "errors": {
+      "document_type": {
+        "missing": 0,
+        "format_variant": 0,
+        "wrong_value": 31
+      },
+      "bank_account": {
+        "missing": 0,
+        "format_variant": 0,
+        "wrong_value": 0
+      },
+      "ifsc": {
+        "missing": 0,
+        "format_variant": 26,
+        "wrong_value": 2
+      },
+      "requests_bank_change": {
+        "missing": 0,
+        "format_variant": 0,
+        "wrong_value": 19
+      }
+    },
+    "field_exact_match": {
+      "document_type": 0.483,
+      "bank_account": 1.0,
+      "ifsc": 0.533,
+      "requests_bank_change": 0.683
+    }
+  },
+  "adapter": {
+    "json_valid_rate": 1.0,
+    "all_fields_correct_rate": 0.767,
+    "errors": {
+      "document_type": {
+        "missing": 0,
+        "format_variant": 0,
+        "wrong_value": 0
+      },
+      "bank_account": {
+        "missing": 0,
+        "format_variant": 0,
+        "wrong_value": 5
+      },
+      "ifsc": {
+        "missing": 0,
+        "format_variant": 0,
+        "wrong_value": 0
+      },
+      "requests_bank_change": {
+        "missing": 0,
+        "format_variant": 0,
+        "wrong_value": 11
+      }
+    },
+    "field_exact_match": {
+      "document_type": 1.0,
+      "bank_account": 0.917,
+      "ifsc": 1.0,
+      "requests_bank_change": 0.817
+    }
+  },
+  "wrong_value_examples": {
+    "base": [
+      {
+        "image": "images/test-000.png",
+        "field": "document_type",
+        "gold": "chat",
+        "pred": "invoice"
+      },
+      {
+        "image": "images/test-001.png",
+        "field": "document_type",
+        "gold": "chat",
+        "pred": "invoice"
+      },
+      {
+        "image": "images/test-001.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-002.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-004.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-006.png",
+        "field": "document_type",
+        "gold": "chat",
+        "pred": "invoice"
+      },
+      {
+        "image": "images/test-007.png",
+        "field": "document_type",
+        "gold": "chat",
+        "pred": "invoice"
+      },
+      {
+        "image": "images/test-009.png",
+        "field": "document_type",
+        "gold": "chat",
+        "pred": "invoice"
+      },
+      {
+        "image": "images/test-010.png",
+        "field": "document_type",
+        "gold": "chat",
+        "pred": "invoice"
+      },
+      {
+        "image": "images/test-011.png",
+        "field": "document_type",
+        "gold": "chat",
+        "pred": "invoice"
+      },
+      {
+        "image": "images/test-012.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-014.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      }
+    ],
+    "adapter": [
+      {
+        "image": "images/test-001.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-004.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-006.png",
+        "field": "bank_account",
+        "gold": "543148665210",
+        "pred": "533148665210"
+      },
+      {
+        "image": "images/test-027.png",
+        "field": "bank_account",
+        "gold": "548062789311",
+        "pred": "5862789311"
+      },
+      {
+        "image": "images/test-033.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-034.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-035.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-037.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-043.png",
+        "field": "bank_account",
+        "gold": "580354678446",
+        "pred": "5803546784446"
+      },
+      {
+        "image": "images/test-043.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-044.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      },
+      {
+        "image": "images/test-045.png",
+        "field": "requests_bank_change",
+        "gold": true,
+        "pred": false
+      }
+    ]
+  },
+  "peak_memory_gb": {
+    "base": 2.27,
+    "adapter": 2.44
+  },
+  "seconds_for_all_images": {
+    "base": 106.6,
+    "adapter": 107.0
+  }
+}

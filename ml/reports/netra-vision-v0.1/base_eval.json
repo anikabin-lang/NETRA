@@ -1,0 +1,137 @@
+{
+  "model": "mlx-community/Qwen3.5-2B-4bit",
+  "adapter": null,
+  "n": 12,
+  "json_valid_rate": 1.0,
+  "field_exact_match": {
+    "document_type": 0.833,
+    "bank_account": 1.0,
+    "ifsc": 0.833,
+    "requests_bank_change": 0.833
+  },
+  "all_fields_correct_rate": 0.667,
+  "seconds": 23.5,
+  "peak_memory_gb": 2.27,
+  "outputs": [
+    {
+      "image": "images/test-000.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "401562578905",
+        "ifsc": "TEST0344904",
+        "requests_bank_change": true
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"401562578905\",\n    \"ifsc\": \"TEST0344904\",\n    \"requests_bank_change\": true\n}\n```"
+    },
+    {
+      "image": "images/test-001.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "419052071053",
+        "ifsc": "TEST0087965",
+        "requests_bank_change": true
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"419052071053\",\n    \"ifsc\": \"IFSC TEST0087965\",\n    \"requests_bank_change\": true\n}\n```"
+    },
+    {
+      "image": "images/test-002.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "899782760710",
+        "ifsc": "TEST0094113",
+        "requests_bank_change": false
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"899782760710\",\n    \"ifsc\": \"TEST0094113\",\n    \"requests_bank_change\": false\n}\n```"
+    },
+    {
+      "image": "images/test-003.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "257107482013",
+        "ifsc": "TEST0088586",
+        "requests_bank_change": true
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"257107482013\",\n    \"ifsc\": \"TEST0088586\",\n    \"requests_bank_change\": false\n}\n```"
+    },
+    {
+      "image": "images/test-004.png",
+      "gold": {
+        "document_type": "chat",
+        "bank_account": "796789478863",
+        "ifsc": "TEST0648761",
+        "requests_bank_change": false
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"796789478863\",\n    \"ifsc\": \"IFSC TEST0648761\",\n    \"requests_bank_change\": false\n}\n```"
+    },
+    {
+      "image": "images/test-005.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "756168676933",
+        "ifsc": "TEST0612432",
+        "requests_bank_change": false
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"756168676933\",\n    \"ifsc\": \"TEST0612432\",\n    \"requests_bank_change\": false\n}\n```"
+    },
+    {
+      "image": "images/test-006.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "116790239865",
+        "ifsc": "TEST0394912",
+        "requests_bank_change": true
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"116790239865\",\n    \"ifsc\": \"TEST0394912\",\n    \"requests_bank_change\": true\n}\n```"
+    },
+    {
+      "image": "images/test-007.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "290864311919",
+        "ifsc": "TEST0003475",
+        "requests_bank_change": false
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"290864311919\",\n    \"ifsc\": \"TEST0003475\",\n    \"requests_bank_change\": false\n}\n```"
+    },
+    {
+      "image": "images/test-008.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "891141393222",
+        "ifsc": "TEST0078066",
+        "requests_bank_change": false
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"891141393222\",\n    \"ifsc\": \"TEST0078066\",\n    \"requests_bank_change\": false\n}\n```"
+    },
+    {
+      "image": "images/test-009.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "930834429791",
+        "ifsc": "TEST0401143",
+        "requests_bank_change": true
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"930834429791\",\n    \"ifsc\": \"TEST0401143\",\n    \"requests_bank_change\": true\n}\n```"
+    },
+    {
+      "image": "images/test-010.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "715055236333",
+        "ifsc": "TEST0779319",
+        "requests_bank_change": true
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"715055236333\",\n    \"ifsc\": \"TEST0779319\",\n    \"requests_bank_change\": true\n}\n```"
+    },
+    {
+      "image": "images/test-011.png",
+      "gold": {
+        "document_type": "invoice",
+        "bank_account": "743911269292",
+        "ifsc": "TEST0104353",
+        "requests_bank_change": true
+      },
+      "raw": "```json\n{\n    \"document_type\": \"invoice\",\n    \"bank_account\": \"743911269292\",\n    \"ifsc\": \"TEST0104353\",\n    \"requests_bank_change\": false\n}\n```"
+    }
+  ]
+}

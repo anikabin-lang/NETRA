@@ -1,0 +1,100 @@
+# NETRA on Cloud Run: ONE public service with sidecars (D-048).
+#   web (ingress, public HTTPS URL) -> backend (127.0.0.1:8081) -> NETRA-BEC worker (127.0.0.1:8788)
+#                                                               -> document worker (127.0.0.1:8789)
+# Only the web container exposes a port. The backend and workers bind loopback inside the instance, so they are
+# never reachable from the internet and need no separate service-to-service auth (bearer tokens still apply).
+#
+# Placeholders (${...}) are filled by render.sh. NOTHING here is deployed automatically: see README.md.
+# Instance total: 6 vCPU, 7.5 GiB (Cloud Run allows 4-24 GiB at 6 vCPU). Resource values are initial estimates from local measurements (docs/SUBMISSION_READINESS.md §G) and MUST be
+# re-measured on Cloud Run before the submission URL is shared.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: ${SERVICE_NAME}
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "2"
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/startup-cpu-boost: "true"
+        run.googleapis.com/cloudsql-instances: ${CLOUDSQL_CONNECTION_NAME}
+        run.googleapis.com/container-dependencies: '{"web":["backend"]}'
+    spec:
+      serviceAccountName: ${RUNTIME_SERVICE_ACCOUNT}
+      containerConcurrency: 8
+      timeoutSeconds: 120
+      containers:
+        - name: web
+          image: ${IMAGE_REPO}/netra-web:${IMAGE_TAG}
+          ports:
+            - containerPort: 8080
+          resources:
+            limits: { cpu: "1", memory: 1Gi }
+          startupProbe:
+            # Passes only when Next.js AND the backend behind it answer (the probe goes through the /netra-api proxy).
+            httpGet: { path: /netra-api/health/live, port: 8080 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+          livenessProbe:
+            httpGet: { path: /netra-api/health/live, port: 8080 }
+            periodSeconds: 30
+            timeoutSeconds: 5
+        - name: backend
+          image: ${IMAGE_REPO}/netra-backend:${IMAGE_TAG}
+          resources:
+            limits: { cpu: "1", memory: 512Mi }
+          env:
+            - { name: NETRA_ENV, value: production }
+            - { name: NETRA_BIND_ADDR, value: "127.0.0.1:8081" }
+            - { name: NETRA_COOKIE_SECURE, value: "true" }
+            - { name: NETRA_ALLOWED_ORIGINS, value: "${PUBLIC_ORIGIN}" }
+            - { name: NETRA_RUN_MIGRATIONS, value: "false" }
+            - { name: NETRA_DB_MAX_CONNECTIONS, value: "5" }
+            - { name: NETRA_BEC_WORKER_ENABLED, value: "true" }
+            - { name: NETRA_BEC_WORKER_URL, value: "http://127.0.0.1:8788" }
+            - { name: NETRA_DOC_WORKER_ENABLED, value: "true" }
+            - { name: NETRA_DOC_WORKER_URL, value: "http://127.0.0.1:8789" }
+            - name: DATABASE_URL            # netra_app role over the Cloud SQL socket (never a superuser)
+              valueFrom: { secretKeyRef: { name: netra-database-url, key: latest } }
+            - name: NETRA_FIELD_ENCRYPTION_KEYS
+              valueFrom: { secretKeyRef: { name: netra-field-encryption-keys, key: latest } }
+            - name: NETRA_FINGERPRINT_KEY
+              valueFrom: { secretKeyRef: { name: netra-fingerprint-key, key: latest } }
+            - name: NETRA_BEC_WORKER_TOKEN
+              valueFrom: { secretKeyRef: { name: netra-bec-worker-token, key: latest } }
+            - name: NETRA_DOC_WORKER_TOKEN
+              valueFrom: { secretKeyRef: { name: netra-doc-worker-token, key: latest } }
+        - name: bec-worker
+          image: ${IMAGE_REPO}/netra-bec-worker:${IMAGE_TAG}
+          resources:
+            # Measured locally (M2, native arm64): RSS 1.94 GB after load, 2.15 GB after inference.
+            limits: { cpu: "2", memory: 3Gi }
+          env:
+            - { name: NETRA_BEC_EXPECTED_SHA256, value: "0e0517b66d4d4d0c94610210ef5df93d25c867b310a2e259f4592e4352a57717" }
+            - { name: NETRA_BEC_THREADS, value: "2" }
+            - name: NETRA_BEC_WORKER_TOKEN
+              valueFrom: { secretKeyRef: { name: netra-bec-worker-token, key: latest } }
+          volumeMounts:
+            - { name: models, mountPath: /models }
+        - name: doc-worker
+          image: ${IMAGE_REPO}/netra-doc-worker:${IMAGE_TAG}
+          resources:
+            # Measured locally: RSS 0.33 GB idle, 1.59 GB with en + Devanagari OCR loaded; staged models ~27 MB in /tmp.
+            limits: { cpu: "2", memory: 3Gi }
+          env:
+            - name: NETRA_DOC_WORKER_TOKEN
+              valueFrom: { secretKeyRef: { name: netra-doc-worker-token, key: latest } }
+          volumeMounts:
+            - { name: models, mountPath: /models }
+      volumes:
+        - name: models
+          csi:
+            driver: gcsfuse.run.googleapis.com
+            readOnly: true
+            volumeAttributes:
+              bucketName: ${MODEL_BUCKET}

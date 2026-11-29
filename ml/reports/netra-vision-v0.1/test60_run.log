@@ -1,0 +1,30 @@
+{
+  "model": "mlx-community/Qwen3.5-2B-4bit",
+  "adapter": null,
+  "n": 60,
+  "json_valid_rate": 1.0,
+  "field_exact_match": {
+    "document_type": 0.483,
+    "bank_account": 1.0,
+    "ifsc": 0.533,
+    "requests_bank_change": 0.683
+  },
+  "all_fields_correct_rate": 0.283,
+  "seconds": 106.6,
+  "peak_memory_gb": 2.27
+}
+{
+  "model": "mlx-community/Qwen3.5-2B-4bit",
+  "adapter": "adapters/netra-vision-v0.1",
+  "n": 60,
+  "json_valid_rate": 1.0,
+  "field_exact_match": {
+    "document_type": 1.0,
+    "bank_account": 0.917,
+    "ifsc": 1.0,
+    "requests_bank_change": 0.817
+  },
+  "all_fields_correct_rate": 0.767,
+  "seconds": 107.0,
+  "peak_memory_gb": 2.44
+}

@@ -1,0 +1,1991 @@
+{
+  "word": {
+    "indicator_thresholds_from_validation": {
+      "supplier_impersonation": 0.5,
+      "executive_impersonation": 0.5,
+      "authority_pressure": 0.1,
+      "artificial_urgency": 0.15000000000000002,
+      "secrecy_or_approval_bypass": 0.5,
+      "credential_harvesting": 0.5,
+      "suspicious_payment_redirection": 0.5,
+      "suspicious_domain_or_sender_identity": 0.5,
+      "unusual_payment_channel": 0.5,
+      "manipulated_invoice_details": 0.30000000000000004,
+      "insufficient_evidence": 0.2
+    },
+    "test_generated_unseen_families": {
+      "intent": {
+        "n": 72,
+        "macro_f1": 0.2163,
+        "macro_f1_ci95": [
+          0.1336,
+          0.293
+        ],
+        "macro_over": "classes present in y_true",
+        "accuracy": 0.2778,
+        "per_class": {
+          "invoice_submission": {
+            "precision": 0.25,
+            "recall": 0.5556,
+            "f1": 0.3448,
+            "support": 9
+          },
+          "payment_reminder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "supplier_bank_detail_change": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "new_supplier_registration": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "payment_approval_request": {
+            "precision": 0.3333,
+            "recall": 0.4444,
+            "f1": 0.381,
+            "support": 9
+          },
+          "urgent_payment_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "executive_payment_instruction": {
+            "precision": 1.0,
+            "recall": 0.1111,
+            "f1": 0.2,
+            "support": 9
+          },
+          "credential_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "link_attachment_interaction": {
+            "precision": 0.25,
+            "recall": 0.3333,
+            "f1": 0.2857,
+            "support": 9
+          },
+          "general_business_communication": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "other_unknown": {
+            "precision": 0.3889,
+            "recall": 0.7778,
+            "f1": 0.5185,
+            "support": 9
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "invoice_submission",
+            "payment_reminder",
+            "supplier_bank_detail_change",
+            "new_supplier_registration",
+            "payment_approval_request",
+            "urgent_payment_request",
+            "executive_payment_instruction",
+            "credential_request",
+            "link_attachment_interaction",
+            "general_business_communication",
+            "other_unknown"
+          ],
+          "rows_true_cols_pred": [
+            [
+              5,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              7
+            ]
+          ]
+        }
+      },
+      "indicators": {
+        "n": 72,
+        "micro_f1": 0.3839,
+        "macro_f1_present": 0.198,
+        "per_label": {
+          "supplier_impersonation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "executive_impersonation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.8646
+          },
+          "authority_pressure": {
+            "precision": 0.375,
+            "recall": 0.1667,
+            "f1": 0.2308,
+            "support": 18,
+            "ap": 0.4903
+          },
+          "artificial_urgency": {
+            "precision": 0.3971,
+            "recall": 1.0,
+            "f1": 0.5684,
+            "support": 27,
+            "ap": 0.3809
+          },
+          "secrecy_or_approval_bypass": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.9778
+          },
+          "credential_harvesting": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.9134
+          },
+          "suspicious_payment_redirection": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.3602
+          },
+          "suspicious_domain_or_sender_identity": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "unusual_payment_channel": {
+            "precision": 1.0,
+            "recall": 0.3333,
+            "f1": 0.5,
+            "support": 18,
+            "ap": 0.6476
+          },
+          "manipulated_invoice_details": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.2179
+          },
+          "insufficient_evidence": {
+            "precision": 0.35,
+            "recall": 0.7778,
+            "f1": 0.4828,
+            "support": 9,
+            "ap": 0.5557
+          }
+        }
+      }
+    },
+    "eval_calibration_drafts": {
+      "intent": {
+        "n": 30,
+        "macro_f1": 1.0,
+        "macro_f1_ci95": [
+          0.7143,
+          1.0
+        ],
+        "macro_over": "classes present in y_true",
+        "accuracy": 1.0,
+        "per_class": {
+          "invoice_submission": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "payment_reminder": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "supplier_bank_detail_change": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "new_supplier_registration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "payment_approval_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "urgent_payment_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "executive_payment_instruction": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "credential_request": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "link_attachment_interaction": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "general_business_communication": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "other_unknown": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "invoice_submission",
+            "payment_reminder",
+            "supplier_bank_detail_change",
+            "new_supplier_registration",
+            "payment_approval_request",
+            "urgent_payment_request",
+            "executive_payment_instruction",
+            "credential_request",
+            "link_attachment_interaction",
+            "general_business_communication",
+            "other_unknown"
+          ],
+          "rows_true_cols_pred": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "indicators": {
+        "n": 30,
+        "micro_f1": 0.9877,
+        "macro_f1_present": 0.9927,
+        "per_label": {
+          "supplier_impersonation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "ap": 1.0
+          },
+          "executive_impersonation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2,
+            "ap": 1.0
+          },
+          "authority_pressure": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "ap": 1.0
+          },
+          "artificial_urgency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8,
+            "ap": 1.0
+          },
+          "secrecy_or_approval_bypass": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2,
+            "ap": 1.0
+          },
+          "credential_harvesting": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2,
+            "ap": 1.0
+          },
+          "suspicious_payment_redirection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10,
+            "ap": 1.0
+          },
+          "suspicious_domain_or_sender_identity": {
+            "precision": 0.8889,
+            "recall": 1.0,
+            "f1": 0.9412,
+            "support": 8,
+            "ap": 1.0
+          },
+          "unusual_payment_channel": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "manipulated_invoice_details": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "insufficient_evidence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          }
+        }
+      }
+    }
+  },
+  "char": {
+    "indicator_thresholds_from_validation": {
+      "supplier_impersonation": 0.5,
+      "executive_impersonation": 0.5,
+      "authority_pressure": 0.1,
+      "artificial_urgency": 0.25,
+      "secrecy_or_approval_bypass": 0.5,
+      "credential_harvesting": 0.5,
+      "suspicious_payment_redirection": 0.5,
+      "suspicious_domain_or_sender_identity": 0.5,
+      "unusual_payment_channel": 0.5,
+      "manipulated_invoice_details": 0.1,
+      "insufficient_evidence": 0.1
+    },
+    "test_generated_unseen_families": {
+      "intent": {
+        "n": 72,
+        "macro_f1": 0.5062,
+        "macro_f1_ci95": [
+          0.4485,
+          0.5498
+        ],
+        "macro_over": "classes present in y_true",
+        "accuracy": 0.5694,
+        "per_class": {
+          "invoice_submission": {
+            "precision": 0.3478,
+            "recall": 0.8889,
+            "f1": 0.5,
+            "support": 9
+          },
+          "payment_reminder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "supplier_bank_detail_change": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9474,
+            "support": 9
+          },
+          "new_supplier_registration": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "payment_approval_request": {
+            "precision": 0.6154,
+            "recall": 0.8889,
+            "f1": 0.7273,
+            "support": 9
+          },
+          "urgent_payment_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "executive_payment_instruction": {
+            "precision": 1.0,
+            "recall": 0.7778,
+            "f1": 0.875,
+            "support": 9
+          },
+          "credential_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "link_attachment_interaction": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "general_business_communication": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "other_unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "invoice_submission",
+            "payment_reminder",
+            "supplier_bank_detail_change",
+            "new_supplier_registration",
+            "payment_approval_request",
+            "urgent_payment_request",
+            "executive_payment_instruction",
+            "credential_request",
+            "link_attachment_interaction",
+            "general_business_communication",
+            "other_unknown"
+          ],
+          "rows_true_cols_pred": [
+            [
+              8,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              7,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              7,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              8,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9
+            ]
+          ]
+        }
+      },
+      "indicators": {
+        "n": 72,
+        "micro_f1": 0.3983,
+        "macro_f1_present": 0.2706,
+        "per_label": {
+          "supplier_impersonation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "executive_impersonation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.9798
+          },
+          "authority_pressure": {
+            "precision": 0.3333,
+            "recall": 0.1667,
+            "f1": 0.2222,
+            "support": 18,
+            "ap": 0.3434
+          },
+          "artificial_urgency": {
+            "precision": 0.3279,
+            "recall": 0.7407,
+            "f1": 0.4545,
+            "support": 27,
+            "ap": 0.5362
+          },
+          "secrecy_or_approval_bypass": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 1.0
+          },
+          "credential_harvesting": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.8929
+          },
+          "suspicious_payment_redirection": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.3212
+          },
+          "suspicious_domain_or_sender_identity": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "unusual_payment_channel": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 18,
+            "ap": 0.6355
+          },
+          "manipulated_invoice_details": {
+            "precision": 0.3125,
+            "recall": 0.5556,
+            "f1": 0.4,
+            "support": 9,
+            "ap": 0.3286
+          },
+          "insufficient_evidence": {
+            "precision": 0.5294,
+            "recall": 1.0,
+            "f1": 0.6923,
+            "support": 9,
+            "ap": 1.0
+          }
+        }
+      }
+    },
+    "eval_calibration_drafts": {
+      "intent": {
+        "n": 30,
+        "macro_f1": 1.0,
+        "macro_f1_ci95": [
+          0.7143,
+          1.0
+        ],
+        "macro_over": "classes present in y_true",
+        "accuracy": 1.0,
+        "per_class": {
+          "invoice_submission": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "payment_reminder": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "supplier_bank_detail_change": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "new_supplier_registration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "payment_approval_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "urgent_payment_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "executive_payment_instruction": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "credential_request": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "link_attachment_interaction": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "general_business_communication": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "other_unknown": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "invoice_submission",
+            "payment_reminder",
+            "supplier_bank_detail_change",
+            "new_supplier_registration",
+            "payment_approval_request",
+            "urgent_payment_request",
+            "executive_payment_instruction",
+            "credential_request",
+            "link_attachment_interaction",
+            "general_business_communication",
+            "other_unknown"
+          ],
+          "rows_true_cols_pred": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "indicators": {
+        "n": 30,
+        "micro_f1": 1.0,
+        "macro_f1_present": 1.0,
+        "per_label": {
+          "supplier_impersonation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "ap": 1.0
+          },
+          "executive_impersonation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2,
+            "ap": 1.0
+          },
+          "authority_pressure": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "ap": 1.0
+          },
+          "artificial_urgency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8,
+            "ap": 1.0
+          },
+          "secrecy_or_approval_bypass": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2,
+            "ap": 1.0
+          },
+          "credential_harvesting": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2,
+            "ap": 1.0
+          },
+          "suspicious_payment_redirection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10,
+            "ap": 1.0
+          },
+          "suspicious_domain_or_sender_identity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8,
+            "ap": 1.0
+          },
+          "unusual_payment_channel": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "manipulated_invoice_details": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "insufficient_evidence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          }
+        }
+      }
+    }
+  },
+  "word+char": {
+    "indicator_thresholds_from_validation": {
+      "supplier_impersonation": 0.5,
+      "executive_impersonation": 0.5,
+      "authority_pressure": 0.1,
+      "artificial_urgency": 0.2,
+      "secrecy_or_approval_bypass": 0.5,
+      "credential_harvesting": 0.5,
+      "suspicious_payment_redirection": 0.5,
+      "suspicious_domain_or_sender_identity": 0.5,
+      "unusual_payment_channel": 0.5,
+      "manipulated_invoice_details": 0.25,
+      "insufficient_evidence": 0.1
+    },
+    "test_generated_unseen_families": {
+      "intent": {
+        "n": 72,
+        "macro_f1": 0.4855,
+        "macro_f1_ci95": [
+          0.39,
+          0.5503
+        ],
+        "macro_over": "classes present in y_true",
+        "accuracy": 0.5,
+        "per_class": {
+          "invoice_submission": {
+            "precision": 0.2308,
+            "recall": 0.6667,
+            "f1": 0.3429,
+            "support": 9
+          },
+          "payment_reminder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "supplier_bank_detail_change": {
+            "precision": 0.7778,
+            "recall": 0.7778,
+            "f1": 0.7778,
+            "support": 9
+          },
+          "new_supplier_registration": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "payment_approval_request": {
+            "precision": 0.5455,
+            "recall": 0.6667,
+            "f1": 0.6,
+            "support": 9
+          },
+          "urgent_payment_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "executive_payment_instruction": {
+            "precision": 1.0,
+            "recall": 0.6667,
+            "f1": 0.8,
+            "support": 9
+          },
+          "credential_request": {
+            "precision": 1.0,
+            "recall": 0.2222,
+            "f1": 0.3636,
+            "support": 9
+          },
+          "link_attachment_interaction": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "general_business_communication": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "other_unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "invoice_submission",
+            "payment_reminder",
+            "supplier_bank_detail_change",
+            "new_supplier_registration",
+            "payment_approval_request",
+            "urgent_payment_request",
+            "executive_payment_instruction",
+            "credential_request",
+            "link_attachment_interaction",
+            "general_business_communication",
+            "other_unknown"
+          ],
+          "rows_true_cols_pred": [
+            [
+              6,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              6,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              8,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9
+            ]
+          ]
+        }
+      },
+      "indicators": {
+        "n": 72,
+        "micro_f1": 0.3946,
+        "macro_f1_present": 0.2343,
+        "per_label": {
+          "supplier_impersonation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "executive_impersonation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.9381
+          },
+          "authority_pressure": {
+            "precision": 0.3333,
+            "recall": 0.1667,
+            "f1": 0.2222,
+            "support": 18,
+            "ap": 0.3827
+          },
+          "artificial_urgency": {
+            "precision": 0.371,
+            "recall": 0.8519,
+            "f1": 0.5169,
+            "support": 27,
+            "ap": 0.4915
+          },
+          "secrecy_or_approval_bypass": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 1.0
+          },
+          "credential_harvesting": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.9046
+          },
+          "suspicious_payment_redirection": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "ap": 0.4442
+          },
+          "suspicious_domain_or_sender_identity": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "unusual_payment_channel": {
+            "precision": 1.0,
+            "recall": 0.4444,
+            "f1": 0.6154,
+            "support": 18,
+            "ap": 0.6393
+          },
+          "manipulated_invoice_details": {
+            "precision": 0.25,
+            "recall": 0.1111,
+            "f1": 0.1538,
+            "support": 9,
+            "ap": 0.2808
+          },
+          "insufficient_evidence": {
+            "precision": 0.4286,
+            "recall": 1.0,
+            "f1": 0.6,
+            "support": 9,
+            "ap": 0.8968
+          }
+        }
+      }
+    },
+    "eval_calibration_drafts": {
+      "intent": {
+        "n": 30,
+        "macro_f1": 1.0,
+        "macro_f1_ci95": [
+          0.7143,
+          1.0
+        ],
+        "macro_over": "classes present in y_true",
+        "accuracy": 1.0,
+        "per_class": {
+          "invoice_submission": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "payment_reminder": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "supplier_bank_detail_change": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "new_supplier_registration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "payment_approval_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "urgent_payment_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "executive_payment_instruction": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "credential_request": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "link_attachment_interaction": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "general_business_communication": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "other_unknown": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "invoice_submission",
+            "payment_reminder",
+            "supplier_bank_detail_change",
+            "new_supplier_registration",
+            "payment_approval_request",
+            "urgent_payment_request",
+            "executive_payment_instruction",
+            "credential_request",
+            "link_attachment_interaction",
+            "general_business_communication",
+            "other_unknown"
+          ],
+          "rows_true_cols_pred": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "indicators": {
+        "n": 30,
+        "micro_f1": 1.0,
+        "macro_f1_present": 1.0,
+        "per_label": {
+          "supplier_impersonation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "ap": 1.0
+          },
+          "executive_impersonation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2,
+            "ap": 1.0
+          },
+          "authority_pressure": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "ap": 1.0
+          },
+          "artificial_urgency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8,
+            "ap": 1.0
+          },
+          "secrecy_or_approval_bypass": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2,
+            "ap": 1.0
+          },
+          "credential_harvesting": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2,
+            "ap": 1.0
+          },
+          "suspicious_payment_redirection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10,
+            "ap": 1.0
+          },
+          "suspicious_domain_or_sender_identity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8,
+            "ap": 1.0
+          },
+          "unusual_payment_channel": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "manipulated_invoice_details": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          },
+          "insufficient_evidence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0,
+            "ap": null
+          }
+        }
+      }
+    }
+  }
+}

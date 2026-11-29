@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "NETRA",
+  "version": "0.1.0",
+  "description": "Check suspicious payment requests and links against your business context with NETRA.",
+  "minimum_chrome_version": "120",
+  "action": {
+    "default_title": "NETRA",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8080/*", "http://localhost:8080/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

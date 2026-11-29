@@ -1,0 +1,29 @@
+{
+  "model": "PaddlePaddle/PaddleOCR-VL-1.6",
+  "revision": "132c45f52c0a",
+  "licence": "Apache-2.0",
+  "runtime": "mlx-vlm 0.8.1 (bf16)",
+  "load_s": 0.9,
+  "peak_memory_gb": 2.53,
+  "rows": [
+    {
+      "doc": "invoice_en",
+      "seconds": 7.6,
+      "cer": 0.0,
+      "wer": 0.0,
+      "chars_out": 694,
+      "devanagari_chars_out": 0,
+      "sample": "TAX INVOICE\nNilachal Cables Pvt Ltd\nGSTIN: 21AABCN1234F1Z8\nInvoice No: NCL/24-25/0457    Invoice Date: 12/03/2025\nDue Date: 27/03/2025    PO No: PO-55120\n\nDescription                          Qty          Rate          Amount\nCopper cable 4 sq mm                 40          1,250.00    50,000.00\nPVC"
+    },
+    {
+      "doc": "invoice_hi",
+      "seconds": 7.4,
+      "cer": 0.0565,
+      "wer": 0.2121,
+      "chars_out": 464,
+      "devanagari_chars_out": 163,
+      "sample": "कर बीज़क\nअरणोदय कार्स्टेन्स\nGSTIN: 27AACCA5678K1Z9\nइनवाँइस क्रमांक: AC/2025/118 दिनोंक: 05/04/2025\nदेय लिथि: 20/04/2025 PO No: PO-60311\n\nविवरण\nमात्रा\nदर\nराशि\n\nदलाई पुर्ज\n200\n310.00\n62,000.00\n\nपैकिंग सामग्री\n50\n40.00\n2,000.00\n\nउप योग\n64,000.00\n\nकर (GST 18%)\n11,520.00\n\nकुल राशि\n75,520.00\n\nभुगतान विवरण"
+    }
+  ],
+  "note": "2 SYNTHETIC rendered invoices only; compare with PaddleOCR mobile on the same images in ocr_eval.json"
+}

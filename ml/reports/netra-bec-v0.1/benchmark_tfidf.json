@@ -1,0 +1,15 @@
+{
+  "system": "tfidf",
+  "run": "netra-bec-v0.1",
+  "n": 360,
+  "threads": 1,
+  "load_or_fit_s": 0.72,
+  "latency_ms": {
+    "p50": 0.31,
+    "p95": 0.47
+  },
+  "peak_rss_mb": 441.8,
+  "accuracy": 0.8611,
+  "macro_f1": 0.8501,
+  "ece": 0.1859
+}

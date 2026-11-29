@@ -1,0 +1,139 @@
+{
+  "n_images": 60,
+  "status": "Trained + Evaluated on synthetic rendered images; not human-reviewed, not validated",
+  "fields": {
+    "document_type": {
+      "policy": "informational only",
+      "paired": {
+        "base_only_correct": 0,
+        "adapter_only_correct": 31,
+        "mcnemar_p": 0.0
+      },
+      "base": {
+        "accuracy": 0.483,
+        "wilson95": [
+          0.362,
+          0.607
+        ],
+        "errors": {
+          "missing": 0,
+          "format_variant": 0,
+          "wrong_value": 31
+        }
+      },
+      "adapter": {
+        "accuracy": 1.0,
+        "wilson95": [
+          0.94,
+          1.0
+        ],
+        "errors": {
+          "missing": 0,
+          "format_variant": 0,
+          "wrong_value": 0
+        }
+      }
+    },
+    "ifsc": {
+      "policy": "use only after deterministic normalisation and checks against verified vendor records",
+      "paired": {
+        "base_only_correct": 0,
+        "adapter_only_correct": 28,
+        "mcnemar_p": 0.0
+      },
+      "base": {
+        "accuracy": 0.533,
+        "wilson95": [
+          0.409,
+          0.654
+        ],
+        "errors": {
+          "missing": 0,
+          "format_variant": 26,
+          "wrong_value": 2
+        }
+      },
+      "adapter": {
+        "accuracy": 1.0,
+        "wilson95": [
+          0.94,
+          1.0
+        ],
+        "errors": {
+          "missing": 0,
+          "format_variant": 0,
+          "wrong_value": 0
+        }
+      }
+    },
+    "requests_bank_change": {
+      "policy": "a hint for routing; never suppresses rule-based or human checks",
+      "paired": {
+        "base_only_correct": 1,
+        "adapter_only_correct": 9,
+        "mcnemar_p": 0.0215
+      },
+      "base": {
+        "accuracy": 0.683,
+        "wilson95": [
+          0.558,
+          0.787
+        ],
+        "errors": {
+          "missing": 0,
+          "format_variant": 0,
+          "wrong_value": 19
+        }
+      },
+      "adapter": {
+        "accuracy": 0.817,
+        "wilson95": [
+          0.701,
+          0.894
+        ],
+        "errors": {
+          "missing": 0,
+          "format_variant": 0,
+          "wrong_value": 11
+        }
+      }
+    },
+    "bank_account": {
+      "policy": "NEVER trusted: independent OCR or manual verification required; compared by fingerprint with verified records",
+      "paired": {
+        "base_only_correct": 5,
+        "adapter_only_correct": 0,
+        "mcnemar_p": 0.0625
+      },
+      "base": {
+        "accuracy": 1.0,
+        "wilson95": [
+          0.94,
+          1.0
+        ],
+        "errors": {
+          "missing": 0,
+          "format_variant": 0,
+          "wrong_value": 0
+        }
+      },
+      "adapter": {
+        "accuracy": 0.917,
+        "wilson95": [
+          0.819,
+          0.964
+        ],
+        "errors": {
+          "missing": 0,
+          "format_variant": 0,
+          "wrong_value": 5
+        }
+      }
+    }
+  },
+  "not_evaluated": {
+    "invoice_number": "not in the v0.1 extraction prompt",
+    "invoice_amount": "not in the v0.1 extraction prompt"
+  },
+  "conclusion": "Adapter improves document type, IFSC formatting and bank-change detection but degrades account-number reading; it is not generally superior and is not adopted for beneficiary extraction (D-033)."
+}

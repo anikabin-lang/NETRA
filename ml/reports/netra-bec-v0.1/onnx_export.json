@@ -1,0 +1,18 @@
+{
+  "export_method": "torch.onnx.export(dynamo=True)",
+  "onnx_checker": "passed",
+  "onnx_file_mb": 1062.4,
+  "opset": [
+    20
+  ],
+  "records_compared": 360,
+  "tokenizer_json_id_mismatches": 0,
+  "max_abs_logit_diff_onnx_vs_pytorch": 9.1e-05,
+  "argmax_agreement": 1.0,
+  "onnxruntime_cpu_latency_ms": {
+    "p50": 31.6,
+    "p95": 66.8
+  },
+  "onnxruntime_version": "1.32.0",
+  "passed": true
+}

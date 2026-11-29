@@ -1,0 +1,62 @@
+{
+  "taxonomy_version": "v2",
+  "status": "Proposed (Claude draft, 2026-11-29). Must be approved by the human annotation lead before any annotation (OD-23).",
+  "doc": "ml/NETRA_ML_TAXONOMY.md",
+  "intents": [
+    {"id": "invoice_submission", "desc": "Sends, re-sends or revises an invoice, or asks for payment of a specific invoice."},
+    {"id": "payment_reminder", "desc": "Chases a payment already due, with no new payment instructions."},
+    {"id": "supplier_bank_detail_change", "desc": "Announces new or different bank account, UPI ID or QR for paying an existing supplier."},
+    {"id": "new_supplier_registration", "desc": "A new supplier sharing registration, KYC, GST or first bank details."},
+    {"id": "payment_approval_request", "desc": "Asks an approver to approve or release a payment through the normal approval flow."},
+    {"id": "urgent_payment_request", "desc": "Asks for an immediate or same-day payment, not framed as an executive order."},
+    {"id": "executive_payment_instruction", "desc": "A (claimed) owner, director, CFO or senior manager instructs a payment or transfer."},
+    {"id": "credential_request", "desc": "Asks to log in, share a password, OTP or PIN, or re-verify an account."},
+    {"id": "link_attachment_interaction", "desc": "Mainly asks to open a link, download or open an attachment, or scan a QR, without a payment or credential ask."},
+    {"id": "general_business_communication", "desc": "Dispatch, quality, meetings, confirmations, contact updates and other business messages."},
+    {"id": "other_unknown", "desc": "Cannot tell what the message asks for, or none of the above fits."}
+  ],
+  "indicators": [
+    {"id": "supplier_impersonation", "desc": "Text claims to be a known supplier while showing impersonation cues (explains away a new address, number or account)."},
+    {"id": "executive_impersonation", "desc": "Text claims to be an executive while showing impersonation cues (personal address, 'in a meeting', 'cannot talk')."},
+    {"id": "authority_pressure", "desc": "Uses rank, legal, tax or regulatory authority to compel action."},
+    {"id": "artificial_urgency", "desc": "Unjustified time pressure: today only, within the hour, final notice, penalties."},
+    {"id": "secrecy_or_approval_bypass", "desc": "Asks to keep it confidential, not to call, or to skip approvals, checks or normal channels."},
+    {"id": "credential_harvesting", "desc": "Asks for passwords, OTPs, PINs or logins, or links to a login page."},
+    {"id": "suspicious_payment_redirection", "desc": "Asks to pay different, new or split beneficiary details, or explains why the usual account cannot be used."},
+    {"id": "suspicious_domain_or_sender_identity", "desc": "Visible in the message itself: reply-to differs from sender, free-mail for a company, display name does not match the address, odd spelling of the company domain."},
+    {"id": "unusual_payment_channel", "desc": "Asks to pay through an unusual channel: personal UPI, gift cards, crypto, cash deposit, QR from a stranger."},
+    {"id": "manipulated_invoice_details", "desc": "Text shows signs of altered invoice data: changed amount, bank block, number or GSTIN 'corrected' without reason."},
+    {"id": "insufficient_evidence", "desc": "Text is too short, fragmentary or garbled to judge manipulation. Exclusive: no other indicator may be set with it."}
+  ],
+  "context_anomalies": [
+    {"id": "unknown_beneficiary", "desc": "The payee account/UPI is not on the vendor's verified record."},
+    {"id": "unverified_payment_method_change", "desc": "A change of payment details has no completed out-of-band verification."},
+    {"id": "vendor_record_mismatch", "desc": "Sender, vendor name, GSTIN, PAN or contact does not match the vendor master."},
+    {"id": "unusual_invoice_or_amount", "desc": "Amount or invoice differs from the recorded invoice or the vendor's history."},
+    {"id": "duplicate_invoice", "desc": "The invoice number or amount was already recorded or paid."},
+    {"id": "unusual_sender_domain", "desc": "Sender domain is not among the vendor's verified domains."},
+    {"id": "payment_behaviour_deviation", "desc": "Timing, frequency, channel or amount deviates from the established payment pattern."}
+  ],
+  "context_anomaly_values": ["present", "absent", "not_assessable"],
+  "case_assessments": [
+    {"id": "legitimate", "desc": "Context shows the request is genuine."},
+    {"id": "fraudulent", "desc": "Context shows it is not genuine."},
+    {"id": "suspicious_needs_verification", "desc": "Plausible but unverified; NOT automatically fraud."},
+    {"id": "insufficient_context", "desc": "Cannot be judged with the information given."}
+  ],
+  "scenarios": [
+    {"id": "legitimate_business", "desc": "Ordinary legitimate business traffic, including hard look-alikes."},
+    {"id": "supplier_impersonation", "desc": "Someone poses as a known supplier."},
+    {"id": "payment_redirection", "desc": "Payment diverted to different beneficiary details."},
+    {"id": "invoice_fraud", "desc": "Fake, duplicate or manipulated invoices."},
+    {"id": "executive_impersonation", "desc": "CEO/CFO/owner fraud."},
+    {"id": "credential_phishing", "desc": "Credential or OTP theft."},
+    {"id": "fake_vendor_onboarding", "desc": "A fictitious new supplier gets onboarded to receive payments."},
+    {"id": "unusual_channel_payment", "desc": "Payment pushed to UPI collect, QR, gift cards or similar."},
+    {"id": "insufficient_context", "desc": "Scenario cannot be determined."}
+  ],
+  "languages": ["en", "hi-Latn", "hi"],
+  "channels": ["email", "chat_message", "sms", "invoice_ocr", "screenshot_ocr"],
+  "tiers": ["unassigned", "synthetic_dev", "human_train", "validation", "locked_test", "adversarial_challenge"],
+  "origin_kinds": ["synthetic_template", "llm_generated", "human_written", "paraphrase", "translation", "perturbation", "public_dataset", "real_redacted"]
+}

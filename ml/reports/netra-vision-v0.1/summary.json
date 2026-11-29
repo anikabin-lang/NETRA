@@ -1,0 +1,72 @@
+{
+  "experiment": "netra-vision-v0.1",
+  "base_model": "mlx-community/Qwen3.5-2B-4bit (Apache-2.0; upstream Qwen/Qwen3.5-2B)",
+  "library": {
+    "mlx": "0.32.5",
+    "mlx-vlm": "0.8.1"
+  },
+  "data": {
+    "train": 40,
+    "validation": 8,
+    "test": 12,
+    "test_layout": "unseen layout C",
+    "synthetic": true
+  },
+  "training": {
+    "method": "LoRA (rank 8, alpha 16) on 4-bit base",
+    "iters": 100,
+    "batch_size": 1,
+    "grad_accum": 4,
+    "lr": 0.0001,
+    "seed": 7,
+    "grad_checkpoint": true,
+    "max_seq_length": 1024,
+    "caps": {
+      "max_minutes": 20,
+      "max_memory_gb": 10
+    },
+    "wall_time_s": 386.7,
+    "peak_mlx_memory_gb": 3.47,
+    "process_peak_footprint_gb": 6.97,
+    "final_train_loss": 0.1229,
+    "val_loss": 0.1131,
+    "val_token_accuracy": 0.9969
+  },
+  "adapter": {
+    "file": "ml/vision/adapters/netra-vision-v0.1/adapters.safetensors (git-ignored)",
+    "size_mb": 33.7,
+    "config_keys": [
+      "base_quantization",
+      "fine_tune_type",
+      "lora_parameters",
+      "num_layers"
+    ]
+  },
+  "evaluation_test": {
+    "base": {
+      "json_valid_rate": 1.0,
+      "field_exact_match": {
+        "document_type": 0.833,
+        "bank_account": 1.0,
+        "ifsc": 0.833,
+        "requests_bank_change": 0.833
+      },
+      "all_fields_correct_rate": 0.667
+    },
+    "adapter": {
+      "json_valid_rate": 1.0,
+      "field_exact_match": {
+        "document_type": 1.0,
+        "bank_account": 0.917,
+        "ifsc": 1.0,
+        "requests_bank_change": 0.833
+      },
+      "all_fields_correct_rate": 0.75
+    }
+  },
+  "caveats": [
+    "12 synthetic test images: differences of one image are not statistically meaningful",
+    "Synthetic rendered images, not real scans or photos",
+    "Feasibility only; not a product capability"
+  ]
+}

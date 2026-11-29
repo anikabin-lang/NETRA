@@ -1,0 +1,69 @@
+# --- Secrets & environment ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Rust ---
+/target/
+**/target/
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+npm-debug.log*
+.pnpm-debug.log*
+
+# --- Browser extension build output ---
+extension/dist/
+
+# --- Python (offline ML experiments) ---
+__pycache__/
+*.py[cod]
+.venv/
+ml/data/
+*.ipynb_checkpoints
+
+# --- Local data / uploads (never commit evidence) ---
+/data/
+/uploads/
+/tmp/
+
+# --- Test & coverage ---
+coverage/
+playwright-report/
+test-results/
+
+# --- OS / editors ---
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# --- Claude Code local settings ---
+.claude/settings.local.json
+
+# NETRA ML: checkpoints, exported models and model caches are large and never committed
+ml/artifacts/
+ml/.hf-cache/
+ml/vision/models/
+
+ml/vision/data/
+ml/vision/adapters/
+ml/.laya-cache/
+ml/laya-eval/node_modules/
+
+# NFMD Gold blind test data: never committed (only README, template, MANIFEST, ACCESS_LOG)
+ml/gold/blind/*.jsonl
+!ml/gold/blind/ACCESS_LOG.jsonl
+
+# Document-intelligence worker env and downloaded OCR models
+ml/doc/.venv/
+ml/doc/models/
+ml/doc/fixtures/generated/
+deploy/cloudrun/out/
+.coverage
+.coverage.*

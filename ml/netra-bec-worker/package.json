@@ -1,0 +1,14 @@
+{
+  "name": "netra-bec-worker",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Isolated internal inference worker for NETRA-BEC 0.3 (ONNX). Advisory signals only; the Rust backend stays authoritative.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "onnxruntime-node": "1.31.1"
+  },
+  "allowScripts": { "onnxruntime-node": false }
+}

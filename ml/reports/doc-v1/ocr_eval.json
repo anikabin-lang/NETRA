@@ -1,0 +1,726 @@
+{
+  "note": "SYNTHETIC rendered fixtures (3 invoices: en, hi, mixed). Not real-world scans.",
+  "rows": [
+    {
+      "doc": "invoice_en",
+      "lang": "en",
+      "variant": "digital_pdf",
+      "seconds": 0.06,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "native_text"
+      ],
+      "qr_found": 0,
+      "cer": 0.0,
+      "wer": 0.0,
+      "bag_of_words_recall": 1.0,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": null
+    },
+    {
+      "doc": "invoice_en",
+      "lang": "en",
+      "variant": "screenshot_png",
+      "seconds": 9.13,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0197,
+      "wer": 0.04,
+      "bag_of_words_recall": 1.0,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9668
+    },
+    {
+      "doc": "invoice_en",
+      "lang": "en",
+      "variant": "scanned_pdf",
+      "seconds": 8.45,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0394,
+      "wer": 0.0267,
+      "bag_of_words_recall": 1.0,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": false,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9953
+    },
+    {
+      "doc": "invoice_en",
+      "lang": "en",
+      "variant": "rotated_90",
+      "seconds": 6.8,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0552,
+      "wer": 0.0533,
+      "bag_of_words_recall": 1.0,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": false,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9956
+    },
+    {
+      "doc": "invoice_en",
+      "lang": "en",
+      "variant": "skewed_4deg",
+      "seconds": 6.86,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0237,
+      "wer": 0.0533,
+      "bag_of_words_recall": 1.0,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9426
+    },
+    {
+      "doc": "invoice_en",
+      "lang": "en",
+      "variant": "low_resolution_45pct",
+      "seconds": 5.13,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 0,
+      "cer": 0.0039,
+      "wer": 0.0133,
+      "bag_of_words_recall": 1.0,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9701
+    },
+    {
+      "doc": "invoice_en",
+      "lang": "en",
+      "variant": "noisy_jpeg_q40",
+      "seconds": 6.68,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0118,
+      "wer": 0.0267,
+      "bag_of_words_recall": 1.0,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9563
+    },
+    {
+      "doc": "invoice_en",
+      "lang": "en",
+      "variant": "webp",
+      "seconds": 7.11,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0237,
+      "wer": 0.0533,
+      "bag_of_words_recall": 1.0,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9454
+    },
+    {
+      "doc": "invoice_hi",
+      "lang": "hi",
+      "variant": "digital_pdf",
+      "seconds": 14.02,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0435,
+      "wer": 0.1212,
+      "bag_of_words_recall": 0.9091,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9857
+    },
+    {
+      "doc": "invoice_hi",
+      "lang": "hi",
+      "variant": "screenshot_png",
+      "seconds": 11.83,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0348,
+      "wer": 0.1061,
+      "bag_of_words_recall": 0.9394,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9558
+    },
+    {
+      "doc": "invoice_hi",
+      "lang": "hi",
+      "variant": "scanned_pdf",
+      "seconds": 14.22,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0152,
+      "wer": 0.1212,
+      "bag_of_words_recall": 0.8788,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9664
+    },
+    {
+      "doc": "invoice_hi",
+      "lang": "hi",
+      "variant": "rotated_90",
+      "seconds": 12.08,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0609,
+      "wer": 0.1515,
+      "bag_of_words_recall": 0.9242,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9572
+    },
+    {
+      "doc": "invoice_hi",
+      "lang": "hi",
+      "variant": "skewed_4deg",
+      "seconds": 11.42,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0435,
+      "wer": 0.1061,
+      "bag_of_words_recall": 0.9394,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9548
+    },
+    {
+      "doc": "invoice_hi",
+      "lang": "hi",
+      "variant": "low_resolution_45pct",
+      "seconds": 9.38,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 0,
+      "cer": 0.0348,
+      "wer": 0.0909,
+      "bag_of_words_recall": 0.9394,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9753
+    },
+    {
+      "doc": "invoice_hi",
+      "lang": "hi",
+      "variant": "noisy_jpeg_q40",
+      "seconds": 11.86,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0609,
+      "wer": 0.2121,
+      "bag_of_words_recall": 0.8788,
+      "fields": {
+        "invoice_number": false,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.8999
+    },
+    {
+      "doc": "invoice_hi",
+      "lang": "hi",
+      "variant": "webp",
+      "seconds": 11.95,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0413,
+      "wer": 0.1212,
+      "bag_of_words_recall": 0.9394,
+      "fields": {
+        "invoice_number": false,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9234
+    },
+    {
+      "doc": "invoice_mixed",
+      "lang": "mixed",
+      "variant": "digital_pdf",
+      "seconds": 14.38,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0039,
+      "wer": 0.0395,
+      "bag_of_words_recall": 0.9605,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.994
+    },
+    {
+      "doc": "invoice_mixed",
+      "lang": "mixed",
+      "variant": "screenshot_png",
+      "seconds": 13.06,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0216,
+      "wer": 0.0658,
+      "bag_of_words_recall": 0.9868,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9652
+    },
+    {
+      "doc": "invoice_mixed",
+      "lang": "mixed",
+      "variant": "scanned_pdf",
+      "seconds": 14.68,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0588,
+      "wer": 0.0921,
+      "bag_of_words_recall": 0.9605,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.994
+    },
+    {
+      "doc": "invoice_mixed",
+      "lang": "mixed",
+      "variant": "rotated_90",
+      "seconds": 12.52,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0255,
+      "wer": 0.0526,
+      "bag_of_words_recall": 0.9605,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9761
+    },
+    {
+      "doc": "invoice_mixed",
+      "lang": "mixed",
+      "variant": "skewed_4deg",
+      "seconds": 12.36,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0529,
+      "wer": 0.0789,
+      "bag_of_words_recall": 0.9868,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9748
+    },
+    {
+      "doc": "invoice_mixed",
+      "lang": "mixed",
+      "variant": "low_resolution_45pct",
+      "seconds": 9.31,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.1,
+      "wer": 0.1447,
+      "bag_of_words_recall": 0.9211,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9911
+    },
+    {
+      "doc": "invoice_mixed",
+      "lang": "mixed",
+      "variant": "noisy_jpeg_q40",
+      "seconds": 12.54,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0255,
+      "wer": 0.1053,
+      "bag_of_words_recall": 0.9474,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9435
+    },
+    {
+      "doc": "invoice_mixed",
+      "lang": "mixed",
+      "variant": "webp",
+      "seconds": 12.33,
+      "error": null,
+      "status": "requires_review",
+      "sources": [
+        "ocr"
+      ],
+      "qr_found": 1,
+      "cer": 0.0176,
+      "wer": 0.0526,
+      "bag_of_words_recall": 0.9868,
+      "fields": {
+        "invoice_number": true,
+        "gstin": true,
+        "ifsc": true,
+        "upi_id": true,
+        "total": true,
+        "due_date": true,
+        "account_masked_last4": true,
+        "account_never_unmasked": true
+      },
+      "mean_ocr_confidence": 0.9736
+    }
+  ],
+  "by_variant": {
+    "digital_pdf": {
+      "n": 3,
+      "mean_cer": 0.0158,
+      "mean_wer": 0.0536,
+      "field_exact_match": 1.0,
+      "qr_decoded": 2,
+      "mean_seconds": 9.49
+    },
+    "low_resolution_45pct": {
+      "n": 3,
+      "mean_cer": 0.0462,
+      "mean_wer": 0.083,
+      "field_exact_match": 1.0,
+      "qr_decoded": 1,
+      "mean_seconds": 7.94
+    },
+    "noisy_jpeg_q40": {
+      "n": 3,
+      "mean_cer": 0.0327,
+      "mean_wer": 0.1147,
+      "field_exact_match": 0.9524,
+      "qr_decoded": 3,
+      "mean_seconds": 10.36
+    },
+    "rotated_90": {
+      "n": 3,
+      "mean_cer": 0.0472,
+      "mean_wer": 0.0858,
+      "field_exact_match": 0.9524,
+      "qr_decoded": 3,
+      "mean_seconds": 10.47
+    },
+    "scanned_pdf": {
+      "n": 3,
+      "mean_cer": 0.0378,
+      "mean_wer": 0.08,
+      "field_exact_match": 0.9524,
+      "qr_decoded": 3,
+      "mean_seconds": 12.45
+    },
+    "screenshot_png": {
+      "n": 3,
+      "mean_cer": 0.0254,
+      "mean_wer": 0.0706,
+      "field_exact_match": 1.0,
+      "qr_decoded": 3,
+      "mean_seconds": 11.34
+    },
+    "skewed_4deg": {
+      "n": 3,
+      "mean_cer": 0.04,
+      "mean_wer": 0.0794,
+      "field_exact_match": 1.0,
+      "qr_decoded": 3,
+      "mean_seconds": 10.21
+    },
+    "webp": {
+      "n": 3,
+      "mean_cer": 0.0275,
+      "mean_wer": 0.0757,
+      "field_exact_match": 0.9524,
+      "qr_decoded": 3,
+      "mean_seconds": 10.46
+    }
+  },
+  "multipage_pdf": {
+    "pages": 3,
+    "sources": [
+      "native_text",
+      "native_text",
+      "native_text"
+    ],
+    "status": "requires_review"
+  },
+  "eml_with_pdf_attachment": {
+    "attachments": [
+      "requires_review"
+    ],
+    "attachment_fields": [
+      "account_number",
+      "bank_name",
+      "beneficiary_name",
+      "date",
+      "due_date",
+      "gstin",
+      "ifsc",
+      "invoice_number",
+      "po_number",
+      "subtotal",
+      "tax",
+      "total",
+      "upi_id"
+    ]
+  },
+  "account_numbers_never_unmasked": true,
+  "peak_rss_mb": 2679
+}

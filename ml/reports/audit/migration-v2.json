@@ -1,0 +1,70 @@
+{
+  "input": "gold/drafts/nfmd-gold-v1-drafts.jsonl",
+  "output": "gold/drafts/nfmd-v2-drafts.jsonl",
+  "records": 318,
+  "intent": {
+    "payment_reminder": 18,
+    "supplier_bank_detail_change": 90,
+    "invoice_submission": 60,
+    "general_business_communication": 74,
+    "executive_payment_instruction": 38,
+    "credential_request": 22,
+    "new_supplier_registration": 16
+  },
+  "indicators": {
+    "suspicious_payment_redirection": 112,
+    "suspicious_domain_or_sender_identity": 94,
+    "artificial_urgency": 80,
+    "supplier_impersonation": 42,
+    "authority_pressure": 44,
+    "executive_impersonation": 22,
+    "secrecy_or_approval_bypass": 22,
+    "credential_harvesting": 22
+  },
+  "context_anomalies_present": {
+    "unknown_beneficiary": 88,
+    "unverified_payment_method_change": 64,
+    "unusual_sender_domain": 82,
+    "duplicate_invoice": 20,
+    "unusual_invoice_or_amount": 16,
+    "vendor_record_mismatch": 31
+  },
+  "context_anomalies_not_assessable": {
+    "payment_behaviour_deviation": 318,
+    "duplicate_invoice": 240,
+    "unusual_invoice_or_amount": 264,
+    "unusual_sender_domain": 94,
+    "unknown_beneficiary": 78,
+    "unverified_payment_method_change": 78,
+    "vendor_record_mismatch": 94
+  },
+  "bankchg_text_indicators_v1": {
+    "BANKCHG-LOOKALIKE": {
+      "suspicious_payment_instruction": 24
+    },
+    "BANKCHG-NOCONTEXT": {
+      "": 18
+    },
+    "BANKCHG-UNVERIFIED": {
+      "": 24
+    },
+    "BANKCHG-VERIFIED": {
+      "": 24
+    }
+  },
+  "bankchg_text_indicators_v2_excluding_header_cue": {
+    "BANKCHG-LOOKALIKE": {
+      "suspicious_payment_redirection": 24
+    },
+    "BANKCHG-NOCONTEXT": {
+      "suspicious_payment_redirection": 18
+    },
+    "BANKCHG-UNVERIFIED": {
+      "suspicious_payment_redirection": 24
+    },
+    "BANKCHG-VERIFIED": {
+      "suspicious_payment_redirection": 24
+    }
+  },
+  "labels_status": "proposed only (verified=false); 0 human annotations"
+}

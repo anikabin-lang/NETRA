@@ -1,0 +1,29 @@
+# Docker build context for deploy/cloudrun/*.Dockerfile (context = repository root).
+# Never send secrets, model weights, datasets, caches or build output to the Docker daemon.
+.git
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.key
+target
+**/node_modules
+web/.next
+web/tsconfig.tsbuildinfo
+extension/dist
+**/__pycache__
+**/.venv
+ml/artifacts
+ml/.hf-cache
+ml/.laya-cache
+ml/data
+ml/vision
+ml/doc/models
+ml/doc/fixtures/generated
+ml/gold/blind
+ml/laya-eval
+ml/calibration
+ml/reports
+coverage
+playwright-report
+test-results

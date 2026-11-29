@@ -1,0 +1,679 @@
+{
+  "mode": "DRY RUN - machine-suggested labels; NOT EVIDENCE",
+  "test_set": "PSEUDO-TEST (held-out families, non-English) - DRY RUN, NOT EVIDENCE",
+  "sizes": {
+    "train": 222,
+    "validation": 38,
+    "test": 58
+  },
+  "test_languages": {
+    "hi-Latn": 37,
+    "hi": 21
+  },
+  "heads": {
+    "intent": {
+      "selected_on_validation": {
+        "features": "char",
+        "C": 0.5,
+        "class_weight": null,
+        "val_macro_f1": 0.25
+      },
+      "n": 58,
+      "macro_f1": 0.1967,
+      "accuracy": 0.6207,
+      "per_class": {
+        "invoice_submission": {
+          "precision": 0.4706,
+          "recall": 1.0,
+          "support": 8.0
+        },
+        "payment_reminder": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0.0
+        },
+        "payment_detail_change": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "support": 28.0
+        },
+        "contact_detail_change": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 14.0
+        },
+        "vendor_onboarding": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0.0
+        },
+        "credential_request": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0.0
+        },
+        "urgent_payment_instruction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0.0
+        },
+        "general_business": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "invoice_submission",
+          "payment_reminder",
+          "payment_detail_change",
+          "contact_detail_change",
+          "vendor_onboarding",
+          "credential_request",
+          "urgent_payment_instruction",
+          "general_business"
+        ],
+        "rows_true_cols_pred": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "ece": 0.3371,
+      "by_language": {
+        "hi": 0.1094,
+        "hi-Latn": 0.2159
+      }
+    },
+    "indicators": {
+      "urgency": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support_test": 0
+      },
+      "authority_impersonation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support_test": 0
+      },
+      "secrecy": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support_test": 0
+      },
+      "credential_collection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support_test": 0
+      },
+      "suspicious_payment_instruction": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support_test": 0
+      },
+      "impersonation_language": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support_test": 14
+      },
+      "process_bypass": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support_test": 0
+      }
+    },
+    "case_assessment_text_only": {
+      "note": "text alone cannot see vendor records; NETRA decides this in Rust with context",
+      "n": 58,
+      "macro_f1": 0.11,
+      "accuracy": 0.1897,
+      "per_class": {
+        "legitimate": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 24.0
+        },
+        "fraudulent": {
+          "precision": 0.3056,
+          "recall": 0.7857,
+          "support": 14.0
+        },
+        "suspicious_needs_verification": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8.0
+        },
+        "insufficient_context": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 12.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "legitimate",
+          "fraudulent",
+          "suspicious_needs_verification",
+          "insufficient_context"
+        ],
+        "rows_true_cols_pred": [
+          [
+            0,
+            13,
+            11,
+            0
+          ],
+          [
+            3,
+            11,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0
+          ]
+        ]
+      },
+      "ece": 0.4512,
+      "by_language": {
+        "hi": 0.1591,
+        "hi-Latn": 0.0714
+      },
+      "legitimate_false_warning_rate": 1.0,
+      "fraud_missed_rate": 0.2143,
+      "warning_precision": 0.234,
+      "warning_recall": 0.5
+    },
+    "scenario_category_legacy": {
+      "tfidf_synthetic_v0.1": {
+        "n": 58,
+        "macro_f1": 0.2857,
+        "accuracy": 0.3793,
+        "per_class": {
+          "legitimate_business": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 24.0
+          },
+          "supplier_impersonation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 14.0
+          },
+          "payment_redirection": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0
+          },
+          "invoice_fraud": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "executive_impersonation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0
+          },
+          "credential_phishing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0
+          },
+          "insufficient_context": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 12.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "legitimate_business",
+            "supplier_impersonation",
+            "payment_redirection",
+            "invoice_fraud",
+            "executive_impersonation",
+            "credential_phishing",
+            "insufficient_context"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              0,
+              16,
+              0,
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              12,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "by_language": {
+          "hi": 0.1429,
+          "hi-Latn": 0.2857
+        }
+      },
+      "netra_bec_v0.1": {
+        "n": 58,
+        "macro_f1": 0.2857,
+        "accuracy": 0.3793,
+        "per_class": {
+          "legitimate_business": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 24.0
+          },
+          "supplier_impersonation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 14.0
+          },
+          "payment_redirection": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0
+          },
+          "invoice_fraud": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "executive_impersonation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0
+          },
+          "credential_phishing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0
+          },
+          "insufficient_context": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 12.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "legitimate_business",
+            "supplier_impersonation",
+            "payment_redirection",
+            "invoice_fraud",
+            "executive_impersonation",
+            "credential_phishing",
+            "insufficient_context"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              0,
+              16,
+              0,
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              12,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "by_language": {
+          "hi": 0.1429,
+          "hi-Latn": 0.2857
+        },
+        "latency_ms_p50": 51.8
+      }
+    },
+    "laya_shadow": {
+      "schema_version": "netra.laya-shadow.v1",
+      "model": {
+        "name": "laya",
+        "package": "@receptron/laya",
+        "package_version": "0.2.0",
+        "onnx_repo": "receptron/laya-onnx",
+        "revision": "d42786bdff8a7550316339c5fbf8f46caa83ea1b",
+        "max_len": 512
+      },
+      "intent": {
+        "n": 58,
+        "macro_f1": 0.0444,
+        "accuracy": 0.1379,
+        "per_class": {
+          "invoice_submission": {
+            "precision": 0.2162,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "payment_reminder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0
+          },
+          "payment_detail_change": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 28.0
+          },
+          "contact_detail_change": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 14.0
+          },
+          "vendor_onboarding": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0
+          },
+          "credential_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0
+          },
+          "urgent_payment_instruction": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0
+          },
+          "general_business": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 8.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "invoice_submission",
+            "payment_reminder",
+            "payment_detail_change",
+            "contact_detail_change",
+            "vendor_onboarding",
+            "credential_request",
+            "urgent_payment_instruction",
+            "general_business"
+          ],
+          "rows_true_cols_pred": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              28,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              5,
+              7
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ]
+          ]
+        },
+        "by_language": {
+          "hi": 0.0,
+          "hi-Latn": 0.0645
+        }
+      },
+      "latency_ms_p50": 7627.1
+    }
+  }
+}

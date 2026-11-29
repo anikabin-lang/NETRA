@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "check": "NETRA-BEC v0.1 on synthetic v0.1 test (blind at the time)",
+      "status": "MATCH",
+      "claimed": {
+        "macro_f1": 0.76,
+        "legit_fpr": 0.9667
+      },
+      "recomputed": {
+        "n": 360,
+        "macro_f1": 0.76,
+        "accuracy": 0.8139,
+        "legit_fpr": 0.9667,
+        "fraud_fnr": 0.03
+      }
+    },
+    {
+      "check": "NETRA-BEC v0.2 on synthetic v0.2 test (NOT blind)",
+      "status": "MATCH",
+      "claimed": {
+        "macro_f1": 0.8745,
+        "legit_fpr": 0.4167
+      },
+      "recomputed": {
+        "n": 360,
+        "macro_f1": 0.8745,
+        "accuracy": 0.8806,
+        "legit_fpr": 0.4167,
+        "fraud_fnr": 0.0267
+      }
+    },
+    {
+      "check": "TF-IDF char LR on synthetic v0.1 test",
+      "status": "MATCH",
+      "claimed": {
+        "macro_f1": 0.8501,
+        "legit_fpr": 0.6
+      },
+      "recomputed": {
+        "n": 360,
+        "macro_f1": 0.8501,
+        "accuracy": 0.8611,
+        "legit_fpr": 0.6,
+        "fraud_fnr": 0.0467
+      }
+    },
+    {
+      "check": "TF-IDF char LR on synthetic v0.2 test (NOT blind)",
+      "status": "MATCH",
+      "claimed": {
+        "macro_f1": 0.9551
+      },
+      "recomputed": {
+        "n": 360,
+        "macro_f1": 0.9551,
+        "accuracy": 0.9556,
+        "legit_fpr": 0.0333,
+        "fraud_fnr": 0.0467
+      }
+    },
+    {
+      "check": "Laya English zero-shot on v0.1 test",
+      "status": "MATCH",
+      "claimed": {
+        "macro_f1": 0.5265,
+        "legit_fpr": 0.4
+      },
+      "recomputed": {
+        "n": 360,
+        "macro_f1": 0.5265,
+        "accuracy": 0.5639,
+        "legit_fpr": 0.4,
+        "fraud_fnr": 0.1433
+      }
+    },
+    {
+      "check": "Laya multilingual zero-shot on v0.1 test",
+      "status": "MATCH",
+      "claimed": {
+        "macro_f1": 0.3384,
+        "legit_fpr": 0.3833
+      },
+      "recomputed": {
+        "n": 360,
+        "macro_f1": 0.3384,
+        "accuracy": 0.4,
+        "legit_fpr": 0.3833,
+        "fraud_fnr": 0.47
+      }
+    },
+    {
+      "check": "NETRA-Vision base, 60 held-out images",
+      "status": "MATCH",
+      "claimed": {
+        "all_fields": 0.2833,
+        "bank_account": 1.0,
+        "requests_bank_change": 0.6833
+      },
+      "recomputed": {
+        "n": 60,
+        "document_type": 0.4833,
+        "bank_account": 1.0,
+        "ifsc": 0.5333,
+        "requests_bank_change": 0.6833,
+        "all_fields": 0.2833
+      }
+    },
+    {
+      "check": "NETRA-Vision adapter, 60 held-out images",
+      "status": "MATCH",
+      "claimed": {
+        "all_fields": 0.7667,
+        "bank_account": 0.9167,
+        "requests_bank_change": 0.8167
+      },
+      "recomputed": {
+        "n": 60,
+        "document_type": 1.0,
+        "bank_account": 0.9167,
+        "ifsc": 1.0,
+        "requests_bank_change": 0.8167,
+        "all_fields": 0.7667
+      }
+    }
+  ],
+  "dataset_files_match_training_metadata": {
+    "v0.1": {
+      "test.jsonl": true,
+      "train.jsonl": true,
+      "validation.jsonl": true
+    },
+    "v0.2": {
+      "test.jsonl": true,
+      "train.jsonl": true,
+      "validation.jsonl": true
+    }
+  },
+  "all_match": true
+}

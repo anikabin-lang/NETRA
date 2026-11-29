@@ -1,0 +1,120 @@
+{
+  "records": 30,
+  "basis": "generator metadata + Claude-proposed labels (verified=false); NOT human labels",
+  "scenario_family": {
+    "BANKCHG-VERIFIED": 2,
+    "BANKCHG-UNVERIFIED": 2,
+    "BANKCHG-LOOKALIKE": 2,
+    "BANKCHG-NOCONTEXT": 2,
+    "CONTACT-FRAUD": 2,
+    "CONTACT-LEGIT": 2,
+    "EXEC-FRAUD": 2,
+    "EXEC-LEGIT": 2,
+    "INVOICE-LEGIT": 2,
+    "INVOICE-DUPLICATE": 2,
+    "INVOICE-REVISED": 2,
+    "PHISH": 2,
+    "ITNOTICE-LEGIT": 1,
+    "ONBOARDING": 2,
+    "GENERAL": 1,
+    "REMINDER-LEGIT": 2
+  },
+  "language": {
+    "en": 12,
+    "hi": 7,
+    "hi-Latn": 11
+  },
+  "channel": {
+    "email": 29,
+    "chat_message": 1
+  },
+  "distinct_named_vendors": 8,
+  "distinct_sender_domains": 18,
+  "max_records_per_named_vendor": 4,
+  "records_without_vendor_record": 7,
+  "proposed_intent": {
+    "invoice_submission": 6,
+    "payment_reminder": 2,
+    "supplier_bank_detail_change": 8,
+    "new_supplier_registration": 2,
+    "executive_payment_instruction": 4,
+    "credential_request": 2,
+    "general_business_communication": 6
+  },
+  "proposed_intent_absent": [
+    "payment_approval_request",
+    "urgent_payment_request",
+    "link_attachment_interaction",
+    "other_unknown"
+  ],
+  "proposed_indicators": {
+    "supplier_impersonation": 4,
+    "executive_impersonation": 2,
+    "authority_pressure": 4,
+    "artificial_urgency": 8,
+    "secrecy_or_approval_bypass": 2,
+    "credential_harvesting": 2,
+    "suspicious_payment_redirection": 10,
+    "suspicious_domain_or_sender_identity": 8
+  },
+  "proposed_indicators_absent": [
+    "unusual_payment_channel",
+    "manipulated_invoice_details",
+    "insufficient_evidence"
+  ],
+  "proposed_case_assessment": {
+    "legitimate": 12,
+    "suspicious_needs_verification": 6,
+    "fraudulent": 10,
+    "insufficient_context": 2
+  },
+  "proposed_scenario": {
+    "legitimate_business": 14,
+    "payment_redirection": 4,
+    "insufficient_context": 2,
+    "supplier_impersonation": 2,
+    "executive_impersonation": 2,
+    "invoice_fraud": 4,
+    "credential_phishing": 2
+  },
+  "proposed_scenario_absent": [
+    "fake_vendor_onboarding",
+    "unusual_channel_payment"
+  ],
+  "proposed_context_anomalies": {
+    "unknown_beneficiary": {
+      "present": 8,
+      "not_assessable": 7,
+      "absent": 15
+    },
+    "unverified_payment_method_change": {
+      "absent": 17,
+      "present": 6,
+      "not_assessable": 7
+    },
+    "vendor_record_mismatch": {
+      "absent": 17,
+      "not_assessable": 9,
+      "present": 4
+    },
+    "unusual_invoice_or_amount": {
+      "not_assessable": 24,
+      "absent": 4,
+      "present": 2
+    },
+    "duplicate_invoice": {
+      "not_assessable": 22,
+      "absent": 6,
+      "present": 2
+    },
+    "unusual_sender_domain": {
+      "absent": 13,
+      "present": 8,
+      "not_assessable": 9
+    },
+    "payment_behaviour_deviation": {
+      "not_assessable": 30
+    }
+  },
+  "records_with_no_indicators": 12
+}

@@ -1,0 +1,167 @@
+{
+  "status": "synthetic-label evaluation; v0.1 test NOT blind; not for promotion (D-035)",
+  "grid_size": 48,
+  "selected_on_validation": {
+    "features": "char+word",
+    "model": "logreg",
+    "C": 16.0,
+    "class_weight": "balanced",
+    "val_macro_f1": 0.9086,
+    "val_legit_fp_rate": 0.4333
+  },
+  "test_once": {
+    "n": 360,
+    "accuracy": 0.8722,
+    "macro_f1": 0.8621,
+    "per_class": {
+      "legitimate_business": {
+        "precision": 0.7059,
+        "recall": 0.4,
+        "f1-score": 0.5106,
+        "support": 60.0
+      },
+      "supplier_impersonation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 60.0
+      },
+      "payment_redirection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 60.0
+      },
+      "invoice_fraud": {
+        "precision": 0.8929,
+        "recall": 0.8333,
+        "f1-score": 0.8621,
+        "support": 60.0
+      },
+      "executive_impersonation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 60.0
+      },
+      "credential_phishing": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 60.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "legitimate_business",
+        "supplier_impersonation",
+        "payment_redirection",
+        "invoice_fraud",
+        "executive_impersonation",
+        "credential_phishing"
+      ],
+      "rows_true_cols_pred": [
+        [
+          24,
+          0,
+          0,
+          6,
+          0,
+          30
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          60,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          60
+        ]
+      ]
+    },
+    "ece": 0.1478,
+    "legit_false_positive_rate": 0.6,
+    "fraud_false_negative_rate": 0.0333
+  },
+  "top5_by_validation": [
+    {
+      "features": "char+word",
+      "model": "logreg",
+      "C": 16.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9086,
+      "val_legit_fp_rate": 0.4333
+    },
+    {
+      "features": "char+word",
+      "model": "logreg",
+      "C": 4.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9023,
+      "val_legit_fp_rate": 0.4667
+    },
+    {
+      "features": "char+word",
+      "model": "logreg",
+      "C": 16.0,
+      "class_weight": null,
+      "val_macro_f1": 0.9009,
+      "val_legit_fp_rate": 0.5
+    },
+    {
+      "features": "char",
+      "model": "logreg",
+      "C": 16.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8963,
+      "val_legit_fp_rate": 0.5667
+    },
+    {
+      "features": "char",
+      "model": "logreg",
+      "C": 16.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8963,
+      "val_legit_fp_rate": 0.5667
+    }
+  ],
+  "reference_previous_tfidf": {
+    "features": "char",
+    "model": "logreg",
+    "C": 4.0,
+    "test_macro_f1": 0.8501,
+    "test_legit_fp_rate": 0.6
+  }
+}

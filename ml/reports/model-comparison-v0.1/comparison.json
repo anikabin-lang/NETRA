@@ -1,0 +1,428 @@
+{
+  "evaluation_type": "synthetic-label evaluation on NETRA test split v0.1 (360 records, 12 held-out scenario families; labels machine-generated, not human-reviewed)",
+  "systems": [
+    {
+      "system": "TF-IDF + logistic regression (trained on v0.1 train)",
+      "n": 360,
+      "accuracy": 0.8611,
+      "macro_f1": 0.8501,
+      "per_class": {
+        "legitimate_business": {
+          "precision": 0.6316,
+          "recall": 0.4
+        },
+        "supplier_impersonation": {
+          "precision": 0.9375,
+          "recall": 1.0
+        },
+        "payment_redirection": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "invoice_fraud": {
+          "precision": 0.8846,
+          "recall": 0.7667
+        },
+        "executive_impersonation": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "credential_phishing": {
+          "precision": 0.6977,
+          "recall": 1.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          24,
+          4,
+          0,
+          6,
+          0,
+          26
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          60,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          60
+        ]
+      ],
+      "legit_false_positive_rate": 0.6,
+      "fraud_false_negative_rate": 0.0467,
+      "ece": 0.1859,
+      "by_language": {
+        "en": {
+          "n": 180,
+          "accuracy": 0.7556,
+          "macro_f1": 0.7218
+        },
+        "hi-Latn": {
+          "n": 180,
+          "accuracy": 0.9667,
+          "macro_f1": 0.9663
+        }
+      },
+      "resources": {
+        "latency_ms": {
+          "p50": 0.31,
+          "p95": 0.47
+        },
+        "peak_rss_mb": 441.8,
+        "runtime": "scikit-learn, CPU, 1 thread"
+      }
+    },
+    {
+      "system": "NETRA-BEC v0.1 (fine-tuned XLM-R Base; test blind at evaluation time)",
+      "n": 360,
+      "accuracy": 0.8139,
+      "macro_f1": 0.76,
+      "per_class": {
+        "legitimate_business": {
+          "precision": 0.1818,
+          "recall": 0.0333
+        },
+        "supplier_impersonation": {
+          "precision": 0.8696,
+          "recall": 1.0
+        },
+        "payment_redirection": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "invoice_fraud": {
+          "precision": 0.8793,
+          "recall": 0.85
+        },
+        "executive_impersonation": {
+          "precision": 0.8333,
+          "recall": 1.0
+        },
+        "credential_phishing": {
+          "precision": 0.6667,
+          "recall": 1.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          9,
+          0,
+          7,
+          12,
+          30
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          51,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          60,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          60
+        ]
+      ],
+      "legit_false_positive_rate": 0.9667,
+      "fraud_false_negative_rate": 0.03,
+      "ece": 0.1724,
+      "by_language": {
+        "en": {
+          "n": 180,
+          "accuracy": 0.7833,
+          "macro_f1": 0.7484
+        },
+        "hi-Latn": {
+          "n": 180,
+          "accuracy": 0.8444,
+          "macro_f1": 0.7872
+        }
+      },
+      "resources": {
+        "latency_ms": {
+          "p50": 28.7,
+          "p95": 63.05
+        },
+        "peak_rss_mb": 1124.1,
+        "runtime": "ONNX Runtime CPU, 4 threads"
+      }
+    },
+    {
+      "system": "Laya English zero-shot (@receptron/laya 0.2.0, receptron/laya-onnx@d42786b)",
+      "n": 360,
+      "accuracy": 0.5639,
+      "macro_f1": 0.5265,
+      "per_class": {
+        "legitimate_business": {
+          "precision": 0.4557,
+          "recall": 0.6
+        },
+        "supplier_impersonation": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "payment_redirection": {
+          "precision": 0.5588,
+          "recall": 0.6333
+        },
+        "invoice_fraud": {
+          "precision": 0.4,
+          "recall": 0.9
+        },
+        "executive_impersonation": {
+          "precision": 1.0,
+          "recall": 0.45
+        },
+        "credential_phishing": {
+          "precision": 0.96,
+          "recall": 0.8
+        }
+      },
+      "confusion_matrix": [
+        [
+          36,
+          0,
+          5,
+          19,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          38,
+          17,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          54,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          15,
+          13,
+          27,
+          2
+        ],
+        [
+          0,
+          0,
+          10,
+          2,
+          0,
+          48
+        ]
+      ],
+      "legit_false_positive_rate": 0.4,
+      "fraud_false_negative_rate": 0.1433,
+      "ece": 0.1246,
+      "by_language": {
+        "en": {
+          "n": 180,
+          "accuracy": 0.6778,
+          "macro_f1": 0.6349
+        },
+        "hi-Latn": {
+          "n": 180,
+          "accuracy": 0.45,
+          "macro_f1": 0.401
+        }
+      },
+      "resources": {
+        "latency_ms": {
+          "p50": 1834.1,
+          "p95": 2585.5,
+          "max": 2836.1
+        },
+        "peak_rss_mb": 1906,
+        "runtime": "onnxruntime-node CPU, 4 intra-op threads, Node 26.7.0",
+        "note": "latency is per call with 4 questions"
+      }
+    },
+    {
+      "system": "Laya multilingual zero-shot (Python reference, convaiinnovations/laya@246177e multilingual/)",
+      "n": 360,
+      "accuracy": 0.4,
+      "macro_f1": 0.3384,
+      "per_class": {
+        "legitimate_business": {
+          "precision": 0.2079,
+          "recall": 0.6167
+        },
+        "supplier_impersonation": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "payment_redirection": {
+          "precision": 0.4103,
+          "recall": 0.2667
+        },
+        "invoice_fraud": {
+          "precision": 0.5426,
+          "recall": 0.85
+        },
+        "executive_impersonation": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "credential_phishing": {
+          "precision": 0.8163,
+          "recall": 0.6667
+        }
+      },
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          2,
+          21,
+          0,
+          0
+        ],
+        [
+          54,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          26,
+          0,
+          16,
+          9,
+          0,
+          9
+        ],
+        [
+          9,
+          0,
+          0,
+          51,
+          0,
+          0
+        ],
+        [
+          46,
+          0,
+          13,
+          1,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          8,
+          6,
+          0,
+          40
+        ]
+      ],
+      "legit_false_positive_rate": 0.3833,
+      "fraud_false_negative_rate": 0.47,
+      "ece": 0.4328,
+      "by_language": {
+        "en": {
+          "n": 180,
+          "accuracy": 0.4056,
+          "macro_f1": 0.3448
+        },
+        "hi-Latn": {
+          "n": 180,
+          "accuracy": 0.3944,
+          "macro_f1": 0.3374
+        }
+      },
+      "resources": {
+        "latency_ms": {
+          "p50": 251.0,
+          "p95": 352.1
+        },
+        "peak_rss_mb": 5607.3,
+        "runtime": "PyTorch CPU, 4 threads (Node package cannot load this checkpoint)",
+        "note": "latency is per call with 4 questions"
+      }
+    }
+  ]
+}

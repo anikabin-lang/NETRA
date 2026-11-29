@@ -1,0 +1,121 @@
+{
+  "stats": {
+    "train": {
+      "records": 2045,
+      "by_label": {
+        "legitimate_business": 495,
+        "supplier_impersonation": 315,
+        "payment_redirection": 315,
+        "invoice_fraud": 315,
+        "executive_impersonation": 315,
+        "credential_phishing": 290
+      },
+      "by_language": {
+        "en": 1215,
+        "hi-Latn": 560,
+        "hi": 270
+      },
+      "by_channel": {
+        "email": 1190,
+        "chat_message": 405,
+        "invoice_ocr": 180,
+        "sms": 225,
+        "screenshot_ocr": 45
+      },
+      "scenarios": 46,
+      "review_status": {
+        "unreviewed": 2045
+      }
+    },
+    "validation": {
+      "records": 180,
+      "by_label": {
+        "legitimate_business": 30,
+        "supplier_impersonation": 30,
+        "payment_redirection": 30,
+        "invoice_fraud": 30,
+        "executive_impersonation": 30,
+        "credential_phishing": 30
+      },
+      "by_language": {
+        "en": 180
+      },
+      "by_channel": {
+        "email": 180
+      },
+      "scenarios": 6,
+      "review_status": {
+        "unreviewed": 180
+      }
+    },
+    "test": {
+      "records": 360,
+      "by_label": {
+        "legitimate_business": 60,
+        "supplier_impersonation": 60,
+        "payment_redirection": 60,
+        "invoice_fraud": 60,
+        "executive_impersonation": 60,
+        "credential_phishing": 60
+      },
+      "by_language": {
+        "hi-Latn": 180,
+        "en": 180
+      },
+      "by_channel": {
+        "chat_message": 120,
+        "email": 90,
+        "sms": 60,
+        "screenshot_ocr": 60,
+        "invoice_ocr": 30
+      },
+      "scenarios": 12,
+      "review_status": {
+        "unreviewed": 360
+      }
+    }
+  },
+  "leakage": {
+    "scenario_overlap": {
+      "train∩validation": [],
+      "train∩test": [],
+      "validation∩test": []
+    },
+    "exact_normalised_duplicates_with_train": {
+      "validation": 0,
+      "test": 0
+    },
+    "test_to_train_char5_jaccard": {
+      "max": 0.29,
+      "p95": 0.258,
+      "median": 0.169,
+      "top_pairs": [
+        {
+          "test_id": "nfd-0.2.0-EXE-10-020",
+          "train_id": "nfd-0.2.0-EXE-05-017",
+          "jaccard": 0.29
+        },
+        {
+          "test_id": "nfd-0.2.0-EXE-10-019",
+          "train_id": "nfd-0.2.0-EXE-05-022",
+          "jaccard": 0.276
+        },
+        {
+          "test_id": "nfd-0.2.0-EXE-10-016",
+          "train_id": "nfd-0.2.0-EXE-05-022",
+          "jaccard": 0.276
+        },
+        {
+          "test_id": "nfd-0.2.0-EXE-10-014",
+          "train_id": "nfd-0.2.0-EXE-05-036",
+          "jaccard": 0.275
+        },
+        {
+          "test_id": "nfd-0.2.0-EXE-10-002",
+          "train_id": "nfd-0.2.0-EXE-05-036",
+          "jaccard": 0.275
+        }
+      ]
+    }
+  }
+}

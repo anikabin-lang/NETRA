@@ -1,0 +1,18 @@
+{
+  "name": "netra-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NETRA Chrome extension (Manifest V3)",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "@types/node": "^26.6.11",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

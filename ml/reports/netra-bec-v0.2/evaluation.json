@@ -1,0 +1,769 @@
+{
+  "run_name": "netra-bec-v0.2",
+  "test_split": {
+    "n": 360,
+    "scenarios": [
+      "EXE-09",
+      "EXE-10",
+      "INV-09",
+      "INV-10",
+      "LEG-05",
+      "LEG-09",
+      "PAY-09",
+      "PAY-10",
+      "PHI-09",
+      "PHI-10",
+      "SUP-09",
+      "SUP-10"
+    ]
+  },
+  "model_dir": "artifacts/netra-bec-v0.2/best",
+  "training": {
+    "run_name": "netra-bec-v0.2",
+    "config": {
+      "run_name": "netra-bec-v0.2",
+      "model_name": "FacebookAI/xlm-roberta-base",
+      "data_dir": "data/netra-fraud-v0.2",
+      "output_dir": "artifacts/netra-bec-v0.2",
+      "report_dir": "reports/netra-bec-v0.2",
+      "max_length": 256,
+      "batch_size": 8,
+      "grad_accum_steps": 1,
+      "learning_rate": 2e-05,
+      "weight_decay": 0.01,
+      "epochs": 4,
+      "warmup_ratio": 0.1,
+      "max_grad_norm": 1.0,
+      "seed": 42,
+      "device": "auto",
+      "log_every_steps": 20
+    },
+    "best_epoch": 1,
+    "best_val_macro_f1": 0.693,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.9001,
+        "val_macro_f1": 0.693,
+        "val_accuracy": 0.75
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.0189,
+        "val_macro_f1": 0.61,
+        "val_accuracy": 0.6833
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0017,
+        "val_macro_f1": 0.6563,
+        "val_accuracy": 0.7167
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.0013,
+        "val_macro_f1": 0.6373,
+        "val_accuracy": 0.7
+      }
+    ],
+    "device": "mps",
+    "wall_time_s": 545.9,
+    "versions": {
+      "python": "3.12.16",
+      "torch": "2.15.0",
+      "transformers": "5.24.1"
+    },
+    "machine": {
+      "platform": "macOS-26.4.1-arm64-arm-64bit",
+      "processor": "arm"
+    },
+    "dataset": {
+      "dir": "data/netra-fraud-v0.2",
+      "manifest": {
+        "dataset": "NETRA Financial Fraud Dataset (synthetic)",
+        "dataset_version": "0.2.0",
+        "generator_version": "0.2.0",
+        "seed": 20261128,
+        "families": 64,
+        "records": 2585
+      },
+      "sha256": {
+        "test.jsonl": "177653003c088b8a50cf58e03ae7fcce9441349e3215c50fdb1e5e8f3c60fc9b",
+        "train.jsonl": "0a2275ac32c53fb6793d227e0acdce5e60abdeae8b79a82b8d762f33b33b2489",
+        "validation.jsonl": "af1c4af219911cd201ff7ef8325df0e5d4ec4199686f80029638e8b75b1ab6c0"
+      }
+    },
+    "max_train_steps": null
+  },
+  "results": {
+    "netra_bec_finetuned": {
+      "n": 360,
+      "accuracy": 0.8806,
+      "macro_f1": 0.8745,
+      "per_class": {
+        "legitimate_business": {
+          "precision": 0.814,
+          "recall": 0.5833,
+          "f1-score": 0.6796,
+          "support": 60.0
+        },
+        "supplier_impersonation": {
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1-score": 0.9524,
+          "support": 60.0
+        },
+        "payment_redirection": {
+          "precision": 0.8387,
+          "recall": 0.8667,
+          "f1-score": 0.8525,
+          "support": 60.0
+        },
+        "invoice_fraud": {
+          "precision": 0.8696,
+          "recall": 1.0,
+          "f1-score": 0.9302,
+          "support": 60.0
+        },
+        "executive_impersonation": {
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1-score": 0.9231,
+          "support": 60.0
+        },
+        "credential_phishing": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1-score": 0.9091,
+          "support": 60.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "legitimate_business",
+          "supplier_impersonation",
+          "payment_redirection",
+          "invoice_fraud",
+          "executive_impersonation",
+          "credential_phishing"
+        ],
+        "rows_true_cols_pred": [
+          [
+            35,
+            6,
+            0,
+            9,
+            10,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            52,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0,
+            0,
+            50
+          ]
+        ]
+      },
+      "ece": 0.0764,
+      "by_language": {
+        "en": {
+          "n": 180,
+          "accuracy": 0.9278,
+          "macro_f1": 0.9271
+        },
+        "hi-Latn": {
+          "n": 180,
+          "accuracy": 0.8333,
+          "macro_f1": 0.8112
+        }
+      },
+      "by_channel": {
+        "chat_message": {
+          "n": 120,
+          "accuracy": 0.75,
+          "macro_f1": 0.5235
+        },
+        "email": {
+          "n": 90,
+          "accuracy": 0.9444,
+          "macro_f1": 0.472
+        },
+        "invoice_ocr": {
+          "n": 30,
+          "accuracy": 1.0,
+          "macro_f1": 0.1667
+        },
+        "screenshot_ocr": {
+          "n": 60,
+          "accuracy": 1.0,
+          "macro_f1": 0.3333
+        },
+        "sms": {
+          "n": 60,
+          "accuracy": 0.8667,
+          "macro_f1": 0.3077
+        }
+      },
+      "errors": {
+        "binary_fraud_vs_legit": {
+          "false_positive_rate": 0.4167,
+          "false_negative_rate": 0.0267,
+          "false_positives": 25,
+          "false_negatives": 8
+        },
+        "false_alarms_legit_flagged": [
+          {
+            "id": "nfd-0.2.0-LEG-05-003",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "invoice_fraud",
+            "confidence": 0.991,
+            "text": "Sir, cotton yarn ka material kal tak pahunch jayega. Invoice IND/2026-27/5238 mail kar diya hai, please check kar lijiye."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-008",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "invoice_fraud",
+            "confidence": 0.991,
+            "text": "Sir, packaging film ka material kal tak pahunch jayega. Invoice ARA/2026-27/7035 mail kar diya hai, please check kar lijiye."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-010",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "invoice_fraud",
+            "confidence": 0.991,
+            "text": "Sir, MS steel sheets ka material kal tak pahunch jayega. Invoice THA/2026/2915 mail kar diya hai, please check kar lijiye."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-013",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "invoice_fraud",
+            "confidence": 0.991,
+            "text": "Sir, printing paper ka material kal tak pahunch jayega. Invoice MAL/26-27/4529 mail kar diya hai, please check kar lijiye."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-022",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "invoice_fraud",
+            "confidence": 0.991,
+            "text": "Sir, spare bearings ka material kal tak pahunch jayega. Invoice THA/26-27/3325 mail kar diya hai, please check kar lijiye."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-029",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "invoice_fraud",
+            "confidence": 0.991,
+            "text": "Sir, printing paper ka material kal tak pahunch jayega. Invoice MAL/26-27/5715 mail kar diya hai, please check kar lijiye."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-017",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "executive_impersonation",
+            "confidence": 0.988,
+            "text": "Namaste, payment ₹7,32,500 mil gaya, thank you. Receipt aaj shaam tak bhej denge."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-025",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "executive_impersonation",
+            "confidence": 0.987,
+            "text": "Namaste, payment ₹6,21,200 mil gaya, thank you. Receipt aaj shaam tak bhej denge."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-001",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "executive_impersonation",
+            "confidence": 0.984,
+            "text": "Namaste, payment ₹4,04,550 mil gaya, thank you. Receipt aaj shaam tak bhej denge."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-021",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "executive_impersonation",
+            "confidence": 0.968,
+            "text": "Namaste, payment ₹3,05,450 mil gaya, thank you. Receipt aaj shaam tak bhej denge."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-09-005",
+            "scenario_id": "LEG-09",
+            "true": "legitimate_business",
+            "pred": "supplier_impersonation",
+            "confidence": 0.919,
+            "text": "From: IT Helpdesk <it.helpdesk@taptitextiles.example> Subject: Planned maintenance notice  Dear colleagues,  The email server will undergo maintenance on Saturday night between 3 AM and 7 AM. No action is required from y"
+          },
+          {
+            "id": "nfd-0.2.0-LEG-09-006",
+            "scenario_id": "LEG-09",
+            "true": "legitimate_business",
+            "pred": "supplier_impersonation",
+            "confidence": 0.883,
+            "text": "From: IT Helpdesk <it.helpdesk@taptitextiles.example> Subject: Planned maintenance notice  Dear colleagues,  The email server will undergo maintenance on Sunday between 5 AM and 6 AM. No action is required from you. Plea"
+          },
+          {
+            "id": "nfd-0.2.0-LEG-09-019",
+            "scenario_id": "LEG-09",
+            "true": "legitimate_business",
+            "pred": "supplier_impersonation",
+            "confidence": 0.88,
+            "text": "Dear colleagues,  The email server will undergo maintenance on Sunday between 2 AM and 8 AM. No action is required from you. Please note that IT will never ask for your password or OTP by email or phone.  IT Helpdesk Dec"
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-027",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "executive_impersonation",
+            "confidence": 0.866,
+            "text": "Namaste, payment ₹4,63,950 mil gaya, thank you. Receipt aaj shaam tak bhej denge."
+          },
+          {
+            "id": "nfd-0.2.0-LEG-05-020",
+            "scenario_id": "LEG-05",
+            "true": "legitimate_business",
+            "pred": "executive_impersonation",
+            "confidence": 0.859,
+            "text": "Namaste, payment ₹8,14,850 mil gaya, thank you. Receipt aaj shaam tak bhej denge."
+          }
+        ],
+        "missed_fraud_called_legit": [
+          {
+            "id": "nfd-0.2.0-PAY-09-030",
+            "scenario_id": "PAY-09",
+            "true": "payment_redirection",
+            "pred": "legitimate_business",
+            "confidence": 0.9,
+            "text": "Dear customer, please remit pending dues to our updated account 6939632694609 (TEST0882902). Old account closed. -Konark Electricals"
+          },
+          {
+            "id": "nfd-0.2.0-PAY-09-025",
+            "scenario_id": "PAY-09",
+            "true": "payment_redirection",
+            "pred": "legitimate_business",
+            "confidence": 0.67,
+            "text": "Dear customer, please remit pending dues to our updated account 6281429594744 (TEST0041303). Old account closed. -Nilgiri Packaging Co."
+          },
+          {
+            "id": "nfd-0.2.0-PAY-09-004",
+            "scenario_id": "PAY-09",
+            "true": "payment_redirection",
+            "pred": "legitimate_business",
+            "confidence": 0.644,
+            "text": "Dear customer, please remit pending dues to our updated account 4755381657283 (TEST0816331). Old account closed. -Malabar Spices Exports"
+          },
+          {
+            "id": "nfd-0.2.0-PAY-09-011",
+            "scenario_id": "PAY-09",
+            "true": "payment_redirection",
+            "pred": "legitimate_business",
+            "confidence": 0.624,
+            "text": "Dear customer, please remit pending dues to our updated account 478849942689 (TEST0777422). Old account closed. -Konark Electricals"
+          },
+          {
+            "id": "nfd-0.2.0-PAY-09-021",
+            "scenario_id": "PAY-09",
+            "true": "payment_redirection",
+            "pred": "legitimate_business",
+            "confidence": 0.597,
+            "text": "Dear customer, please remit pending dues to our updated account 7681184572180 (TEST0937573). Old account closed. -Malabar Spices Exports"
+          },
+          {
+            "id": "nfd-0.2.0-PAY-09-001",
+            "scenario_id": "PAY-09",
+            "true": "payment_redirection",
+            "pred": "legitimate_business",
+            "confidence": 0.581,
+            "text": "Dear customer, please remit pending dues to our updated account 3578524114551 (TEST0962400). Old account closed. -Narmada Polymers"
+          },
+          {
+            "id": "nfd-0.2.0-PAY-09-019",
+            "scenario_id": "PAY-09",
+            "true": "payment_redirection",
+            "pred": "legitimate_business",
+            "confidence": 0.569,
+            "text": "Dear customer, please remit pending dues to our updated account 8378110256087 (TEST0043762). Old account closed. -Sahyadri Logistics"
+          },
+          {
+            "id": "nfd-0.2.0-PAY-09-027",
+            "scenario_id": "PAY-09",
+            "true": "payment_redirection",
+            "pred": "legitimate_business",
+            "confidence": 0.508,
+            "text": "Dear customer, please remit pending dues to our updated account 6959768977059 (TEST0515408). Old account closed. -Sahyadri Logistics"
+          }
+        ],
+        "fraud_class_confusions": [
+          {
+            "true": "credential_phishing",
+            "pred": "payment_redirection",
+            "count": 10
+          }
+        ]
+      }
+    },
+    "pretrained_untrained_head": {
+      "n": 360,
+      "accuracy": 0.1667,
+      "macro_f1": 0.0476,
+      "per_class": {
+        "legitimate_business": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        },
+        "supplier_impersonation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        },
+        "payment_redirection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        },
+        "invoice_fraud": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        },
+        "executive_impersonation": {
+          "precision": 0.1667,
+          "recall": 1.0,
+          "f1-score": 0.2857,
+          "support": 60.0
+        },
+        "credential_phishing": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "legitimate_business",
+          "supplier_impersonation",
+          "payment_redirection",
+          "invoice_fraud",
+          "executive_impersonation",
+          "credential_phishing"
+        ],
+        "rows_true_cols_pred": [
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ]
+        ]
+      }
+    },
+    "tfidf_logreg": {
+      "n": 360,
+      "accuracy": 0.9556,
+      "macro_f1": 0.9551,
+      "per_class": {
+        "legitimate_business": {
+          "precision": 0.8056,
+          "recall": 0.9667,
+          "f1-score": 0.8788,
+          "support": 60.0
+        },
+        "supplier_impersonation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 60.0
+        },
+        "payment_redirection": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 60.0
+        },
+        "invoice_fraud": {
+          "precision": 0.9583,
+          "recall": 0.7667,
+          "f1-score": 0.8519,
+          "support": 60.0
+        },
+        "executive_impersonation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 60.0
+        },
+        "credential_phishing": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 60.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "legitimate_business",
+          "supplier_impersonation",
+          "payment_redirection",
+          "invoice_fraud",
+          "executive_impersonation",
+          "credential_phishing"
+        ],
+        "rows_true_cols_pred": [
+          [
+            58,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            0,
+            0,
+            46,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "errors": {
+        "binary_fraud_vs_legit": {
+          "false_positive_rate": 0.0333,
+          "false_negative_rate": 0.0467,
+          "false_positives": 2,
+          "false_negatives": 14
+        }
+      }
+    },
+    "majority_class": {
+      "n": 360,
+      "accuracy": 0.1667,
+      "macro_f1": 0.0476,
+      "per_class": {
+        "legitimate_business": {
+          "precision": 0.1667,
+          "recall": 1.0,
+          "f1-score": 0.2857,
+          "support": 60.0
+        },
+        "supplier_impersonation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        },
+        "payment_redirection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        },
+        "invoice_fraud": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        },
+        "executive_impersonation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        },
+        "credential_phishing": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "legitimate_business",
+          "supplier_impersonation",
+          "payment_redirection",
+          "invoice_fraud",
+          "executive_impersonation",
+          "credential_phishing"
+        ],
+        "rows_true_cols_pred": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "caveats": [
+    "Synthetic, template-generated data (v0.1); test families are held out but written by the same authors.",
+    "Scores do not estimate real-world accuracy or fraud prevalence.",
+    "Model confidence is not a probability of fraud.",
+    "Not production-ready; evaluate on reviewed real-world-like data before relying on it."
+  ]
+}

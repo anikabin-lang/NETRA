@@ -1,0 +1,24 @@
+{
+  "run_name": "smoke-indicbert",
+  "status": "SMOKE TEST ONLY: proposed labels, tiny random encoder, NOT EVIDENCE",
+  "model_name": "ai4bharat/IndicBERTv2-MLM-only",
+  "revision": "8598f13fe52443bc3fc054fcd665944560145b5c",
+  "heads": [
+    "intent",
+    "indicators"
+  ],
+  "data_file": "gold/drafts/nfmd-v2-drafts.jsonl",
+  "output_dir": "artifacts/smoke-v2-indicbert",
+  "synthetic_dev_weight": 0.0,
+  "indicator_loss_weight": 1.0,
+  "max_length": 256,
+  "batch_size": 8,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "epochs": 5,
+  "max_grad_norm": 1.0,
+  "seed": 42,
+  "device": "auto",
+  "smoke_records": 16,
+  "smoke_steps": 2
+}

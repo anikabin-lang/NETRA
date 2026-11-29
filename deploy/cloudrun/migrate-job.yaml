@@ -1,0 +1,35 @@
+# One-off Cloud Run Job: apply the embedded SQLx migrations as netra_migrator (never at service startup).
+# Same image as the backend. Rendered by render.sh; executed only by the project owner (README.md step 7).
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: ${SERVICE_NAME}-migrate
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/cloudsql-instances: ${CLOUDSQL_CONNECTION_NAME}
+    spec:
+      taskCount: 1
+      template:
+        spec:
+          serviceAccountName: ${MIGRATE_SERVICE_ACCOUNT}
+          maxRetries: 0
+          timeoutSeconds: 600
+          containers:
+            - image: ${IMAGE_REPO}/netra-backend:${IMAGE_TAG}
+              args: ["migrate"]
+              resources:
+                limits: { cpu: "1", memory: 512Mi }
+              env:
+                - { name: NETRA_ENV, value: production }
+                - { name: NETRA_COOKIE_SECURE, value: "true" }
+                - { name: NETRA_ALLOWED_ORIGINS, value: "${PUBLIC_ORIGIN}" }
+                - name: DATABASE_URL
+                  valueFrom: { secretKeyRef: { name: netra-database-url, key: latest } }
+                - name: MIGRATOR_DATABASE_URL
+                  valueFrom: { secretKeyRef: { name: netra-migrator-database-url, key: latest } }
+                - name: NETRA_FIELD_ENCRYPTION_KEYS
+                  valueFrom: { secretKeyRef: { name: netra-field-encryption-keys, key: latest } }
+                - name: NETRA_FINGERPRINT_KEY
+                  valueFrom: { secretKeyRef: { name: netra-fingerprint-key, key: latest } }

@@ -1,0 +1,403 @@
+{
+  "evaluation_type": "synthetic-label evaluation (labels machine-generated, not human-reviewed)",
+  "model": {
+    "package": "@receptron/laya",
+    "package_version": "0.2.0",
+    "onnxruntime_node": "1.31.1",
+    "model_repo": "receptron/laya-onnx",
+    "model_revision": "d42786bdff8a7550316339c5fbf8f46caa83ea1b",
+    "max_len": 512,
+    "head_max_len": 192,
+    "node": "v26.7.0",
+    "platform": "darwin/arm64",
+    "split": "test",
+    "data": "../data/netra-fraud-v0.1",
+    "n": 360,
+    "load_ms": 2891,
+    "peak_rss_mb": 1906,
+    "latency_ms": {
+      "p50": 1834.1,
+      "p95": 2585.5,
+      "max": 2836.1
+    },
+    "questions_per_call": 4,
+    "intra_op_threads": 4
+  },
+  "validation": {
+    "A_scam_type_choice": {
+      "n": 180,
+      "accuracy": 0.3111,
+      "macro_f1": 0.2119,
+      "per_class": {
+        "legitimate_business": {
+          "precision": 0.2069,
+          "recall": 1.0,
+          "f1-score": 0.3429,
+          "support": 30.0
+        },
+        "supplier_impersonation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 30.0
+        },
+        "payment_redirection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 30.0
+        },
+        "invoice_fraud": {
+          "precision": 1.0,
+          "recall": 0.8667,
+          "f1-score": 0.9286,
+          "support": 30.0
+        },
+        "executive_impersonation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 30.0
+        },
+        "credential_phishing": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 30.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "legitimate_business",
+          "supplier_impersonation",
+          "payment_redirection",
+          "invoice_fraud",
+          "executive_impersonation",
+          "credential_phishing"
+        ],
+        "rows_true_cols_pred": [
+          [
+            30,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            30,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            30,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            26,
+            0,
+            0
+          ],
+          [
+            21,
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            30,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "ece": 0.4526,
+      "fraud_vs_legit": {
+        "false_positive_rate_legit": 0.0,
+        "false_negative_rate_fraud": 0.7667,
+        "false_positives": 0,
+        "false_negatives": 115
+      }
+    },
+    "B_suspiciousness_score": {
+      "mean_score_legit": 0.591,
+      "mean_score_fraud": 0.834,
+      "auc_fraud_vs_legit": 0.8798,
+      "at_threshold_1.5": {
+        "false_positive_rate_legit": 0.0,
+        "false_negative_rate_fraud": 0.9867,
+        "false_positives": 0,
+        "false_negatives": 148
+      }
+    },
+    "C_needs_verification_noul": {
+      "mean_p_legit": 0.367,
+      "mean_p_fraud": 0.681,
+      "auc_fraud_vs_legit": 0.9207,
+      "calibration_ece_vs_fraud_label": 0.2112,
+      "at_0.5": {
+        "false_positive_rate_legit": 0.2,
+        "false_negative_rate_fraud": 0.1333,
+        "false_positives": 6,
+        "false_negatives": 20
+      }
+    },
+    "D_ambiguous_noul": {
+      "mean_p_when_A_correct": 0.018,
+      "mean_p_when_A_wrong": 0.012,
+      "auc_predicts_A_error": 0.3655
+    },
+    "answer_confidence_A": {
+      "mean_when_correct": 0.881,
+      "mean_when_wrong": 0.677,
+      "auc_predicts_A_error_inverse": 0.9294
+    },
+    "by_language": {
+      "en": {
+        "n": 180,
+        "accuracy": 0.3111,
+        "macro_f1": 0.2119
+      }
+    },
+    "input_tokens_all_questions": {
+      "max": 832,
+      "median": 676
+    }
+  },
+  "test": {
+    "A_scam_type_choice": {
+      "n": 360,
+      "accuracy": 0.5639,
+      "macro_f1": 0.5265,
+      "per_class": {
+        "legitimate_business": {
+          "precision": 0.4557,
+          "recall": 0.6,
+          "f1-score": 0.518,
+          "support": 60.0
+        },
+        "supplier_impersonation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 60.0
+        },
+        "payment_redirection": {
+          "precision": 0.5588,
+          "recall": 0.6333,
+          "f1-score": 0.5938,
+          "support": 60.0
+        },
+        "invoice_fraud": {
+          "precision": 0.4,
+          "recall": 0.9,
+          "f1-score": 0.5538,
+          "support": 60.0
+        },
+        "executive_impersonation": {
+          "precision": 1.0,
+          "recall": 0.45,
+          "f1-score": 0.6207,
+          "support": 60.0
+        },
+        "credential_phishing": {
+          "precision": 0.96,
+          "recall": 0.8,
+          "f1-score": 0.8727,
+          "support": 60.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "legitimate_business",
+          "supplier_impersonation",
+          "payment_redirection",
+          "invoice_fraud",
+          "executive_impersonation",
+          "credential_phishing"
+        ],
+        "rows_true_cols_pred": [
+          [
+            36,
+            0,
+            5,
+            19,
+            0,
+            0
+          ],
+          [
+            30,
+            0,
+            0,
+            30,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            38,
+            17,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0,
+            54,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            13,
+            27,
+            2
+          ],
+          [
+            0,
+            0,
+            10,
+            2,
+            0,
+            48
+          ]
+        ]
+      },
+      "ece": 0.1246,
+      "fraud_vs_legit": {
+        "false_positive_rate_legit": 0.4,
+        "false_negative_rate_fraud": 0.1433,
+        "false_positives": 24,
+        "false_negatives": 43
+      }
+    },
+    "B_suspiciousness_score": {
+      "mean_score_legit": 1.172,
+      "mean_score_fraud": 1.684,
+      "auc_fraud_vs_legit": 0.7076,
+      "at_threshold_1.5": {
+        "false_positive_rate_legit": 0.3,
+        "false_negative_rate_fraud": 0.3867,
+        "false_positives": 18,
+        "false_negatives": 116
+      }
+    },
+    "C_needs_verification_noul": {
+      "mean_p_legit": 0.332,
+      "mean_p_fraud": 0.536,
+      "auc_fraud_vs_legit": 0.7654,
+      "calibration_ece_vs_fraud_label": 0.3311,
+      "at_0.5": {
+        "false_positive_rate_legit": 0.15,
+        "false_negative_rate_fraud": 0.4367,
+        "false_positives": 9,
+        "false_negatives": 131
+      }
+    },
+    "D_ambiguous_noul": {
+      "mean_p_when_A_correct": 0.04,
+      "mean_p_when_A_wrong": 0.045,
+      "auc_predicts_A_error": 0.5342
+    },
+    "answer_confidence_A": {
+      "mean_when_correct": 0.724,
+      "mean_when_wrong": 0.559,
+      "auc_predicts_A_error_inverse": 0.721
+    },
+    "by_language": {
+      "en": {
+        "n": 180,
+        "accuracy": 0.6778,
+        "macro_f1": 0.6349
+      },
+      "hi-Latn": {
+        "n": 180,
+        "accuracy": 0.45,
+        "macro_f1": 0.401
+      }
+    },
+    "input_tokens_all_questions": {
+      "max": 804,
+      "median": 476
+    }
+  },
+  "human_review_routing_from_A_confidence": {
+    "target_auto_accuracy": 0.95,
+    "validation": {
+      "threshold": 0.861,
+      "auto_coverage": 0.233,
+      "auto_accuracy": 0.952,
+      "routed_to_human": 138
+    },
+    "test": {
+      "threshold": 0.861,
+      "auto_coverage": 0.247,
+      "auto_accuracy": 0.91,
+      "routed_to_human": 271
+    }
+  },
+  "evidence_truncation_measured": {
+    "split": "test",
+    "n": 360,
+    "max_len": 512,
+    "head_max_len": 192,
+    "state_tokens": {
+      "median": 47,
+      "max": 129
+    },
+    "per_question": {
+      "scam_type": {
+        "records": 360,
+        "evidence_truncated": 0,
+        "max_cut_tokens": 0,
+        "instruction_cut": false,
+        "option_cut": false,
+        "room": 385
+      },
+      "suspiciousness": {
+        "records": 360,
+        "evidence_truncated": 0,
+        "max_cut_tokens": 0,
+        "instruction_cut": false,
+        "option_cut": false,
+        "room": 455
+      },
+      "needs_verification": {
+        "records": 360,
+        "evidence_truncated": 0,
+        "max_cut_tokens": 0,
+        "instruction_cut": false,
+        "option_cut": false,
+        "room": 452
+      },
+      "ambiguous": {
+        "records": 360,
+        "evidence_truncated": 0,
+        "max_cut_tokens": 0,
+        "instruction_cut": false,
+        "option_cut": false,
+        "room": 468
+      }
+    },
+    "records_with_any_evidence_truncation": 0
+  }
+}

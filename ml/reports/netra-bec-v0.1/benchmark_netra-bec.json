@@ -1,0 +1,15 @@
+{
+  "system": "netra-bec",
+  "run": "netra-bec-v0.1",
+  "n": 360,
+  "threads": 4,
+  "load_or_fit_s": 0.45,
+  "latency_ms": {
+    "p50": 28.7,
+    "p95": 63.05
+  },
+  "peak_rss_mb": 1124.1,
+  "accuracy": 0.8139,
+  "macro_f1": 0.76,
+  "ece": 0.1724
+}

@@ -1,0 +1,77 @@
+{
+  "run_name": "netra-bec-v0.2",
+  "config": {
+    "run_name": "netra-bec-v0.2",
+    "model_name": "FacebookAI/xlm-roberta-base",
+    "data_dir": "data/netra-fraud-v0.2",
+    "output_dir": "artifacts/netra-bec-v0.2",
+    "report_dir": "reports/netra-bec-v0.2",
+    "max_length": 256,
+    "batch_size": 8,
+    "grad_accum_steps": 1,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "epochs": 4,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "seed": 42,
+    "device": "auto",
+    "log_every_steps": 20
+  },
+  "best_epoch": 1,
+  "best_val_macro_f1": 0.693,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9001,
+      "val_macro_f1": 0.693,
+      "val_accuracy": 0.75
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0189,
+      "val_macro_f1": 0.61,
+      "val_accuracy": 0.6833
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0017,
+      "val_macro_f1": 0.6563,
+      "val_accuracy": 0.7167
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0013,
+      "val_macro_f1": 0.6373,
+      "val_accuracy": 0.7
+    }
+  ],
+  "device": "mps",
+  "wall_time_s": 545.9,
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.15.0",
+    "transformers": "5.24.1"
+  },
+  "machine": {
+    "platform": "macOS-26.4.1-arm64-arm-64bit",
+    "processor": "arm"
+  },
+  "dataset": {
+    "dir": "data/netra-fraud-v0.2",
+    "manifest": {
+      "dataset": "NETRA Financial Fraud Dataset (synthetic)",
+      "dataset_version": "0.2.0",
+      "generator_version": "0.2.0",
+      "seed": 20261128,
+      "families": 64,
+      "records": 2585
+    },
+    "sha256": {
+      "test.jsonl": "177653003c088b8a50cf58e03ae7fcce9441349e3215c50fdb1e5e8f3c60fc9b",
+      "train.jsonl": "0a2275ac32c53fb6793d227e0acdce5e60abdeae8b79a82b8d762f33b33b2489",
+      "validation.jsonl": "af1c4af219911cd201ff7ef8325df0e5d4ec4199686f80029638e8b75b1ab6c0"
+    }
+  },
+  "max_train_steps": null
+}

@@ -1,0 +1,164 @@
+{
+  "model": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "licence": "Apache-2.0",
+  "params_m": 22.1,
+  "note": "SYNTHETIC fixtures sharing one template; similarity is not proof of identity or fraud",
+  "top1_accuracy": 0.7222,
+  "n_queries": 18,
+  "mean_margin_same_minus_best_other": 0.007,
+  "original_vs_original_similarity": [
+    0.9803,
+    0.9821,
+    0.9856
+  ],
+  "rows": [
+    {
+      "query": "invoice_en",
+      "variant": "rotated_90",
+      "top1": "invoice_en",
+      "correct": true,
+      "sim_same": 0.7753,
+      "sim_best_other": 0.7544
+    },
+    {
+      "query": "invoice_en",
+      "variant": "skewed_4deg",
+      "top1": "invoice_en",
+      "correct": true,
+      "sim_same": 0.7911,
+      "sim_best_other": 0.7651
+    },
+    {
+      "query": "invoice_en",
+      "variant": "low_res",
+      "top1": "invoice_en",
+      "correct": true,
+      "sim_same": 0.9979,
+      "sim_best_other": 0.9774
+    },
+    {
+      "query": "invoice_en",
+      "variant": "jpeg_q35",
+      "top1": "invoice_en",
+      "correct": true,
+      "sim_same": 0.9998,
+      "sim_best_other": 0.9805
+    },
+    {
+      "query": "invoice_en",
+      "variant": "blur",
+      "top1": "invoice_en",
+      "correct": true,
+      "sim_same": 0.9672,
+      "sim_best_other": 0.959
+    },
+    {
+      "query": "invoice_en",
+      "variant": "crop_top_70pct",
+      "top1": "invoice_en",
+      "correct": true,
+      "sim_same": 0.9717,
+      "sim_best_other": 0.9708
+    },
+    {
+      "query": "invoice_hi",
+      "variant": "rotated_90",
+      "top1": "invoice_en",
+      "correct": false,
+      "sim_same": 0.8156,
+      "sim_best_other": 0.8183
+    },
+    {
+      "query": "invoice_hi",
+      "variant": "skewed_4deg",
+      "top1": "invoice_en",
+      "correct": false,
+      "sim_same": 0.7613,
+      "sim_best_other": 0.7839
+    },
+    {
+      "query": "invoice_hi",
+      "variant": "low_res",
+      "top1": "invoice_hi",
+      "correct": true,
+      "sim_same": 0.9983,
+      "sim_best_other": 0.9794
+    },
+    {
+      "query": "invoice_hi",
+      "variant": "jpeg_q35",
+      "top1": "invoice_hi",
+      "correct": true,
+      "sim_same": 0.9993,
+      "sim_best_other": 0.9818
+    },
+    {
+      "query": "invoice_hi",
+      "variant": "blur",
+      "top1": "invoice_hi",
+      "correct": true,
+      "sim_same": 0.9687,
+      "sim_best_other": 0.9475
+    },
+    {
+      "query": "invoice_hi",
+      "variant": "crop_top_70pct",
+      "top1": "invoice_hi",
+      "correct": true,
+      "sim_same": 0.9765,
+      "sim_best_other": 0.9605
+    },
+    {
+      "query": "invoice_mixed",
+      "variant": "rotated_90",
+      "top1": "invoice_en",
+      "correct": false,
+      "sim_same": 0.7626,
+      "sim_best_other": 0.7896
+    },
+    {
+      "query": "invoice_mixed",
+      "variant": "skewed_4deg",
+      "top1": "invoice_en",
+      "correct": false,
+      "sim_same": 0.7927,
+      "sim_best_other": 0.8105
+    },
+    {
+      "query": "invoice_mixed",
+      "variant": "low_res",
+      "top1": "invoice_mixed",
+      "correct": true,
+      "sim_same": 0.9989,
+      "sim_best_other": 0.9876
+    },
+    {
+      "query": "invoice_mixed",
+      "variant": "jpeg_q35",
+      "top1": "invoice_mixed",
+      "correct": true,
+      "sim_same": 0.9997,
+      "sim_best_other": 0.986
+    },
+    {
+      "query": "invoice_mixed",
+      "variant": "blur",
+      "top1": "invoice_hi",
+      "correct": false,
+      "sim_same": 0.9814,
+      "sim_best_other": 0.9865
+    },
+    {
+      "query": "invoice_mixed",
+      "variant": "crop_top_70pct",
+      "top1": "invoice_mixed",
+      "correct": true,
+      "sim_same": 0.974,
+      "sim_best_other": 0.9666
+    }
+  ],
+  "load_s": 0.1,
+  "cpu_ms_per_image_p50": 38.8,
+  "peak_rss_mb": 535
+}

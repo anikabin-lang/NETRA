@@ -1,0 +1,33 @@
+# NETRA local development stack.
+#
+# Usage:
+#   cp .env.example .env     # then set a local-only password
+#   docker compose up -d --wait
+#
+# Values come from `.env` (git-ignored). No credentials are stored in this file.
+
+name: netra
+
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${NETRA_DB_NAME:-netra}
+      POSTGRES_USER: ${NETRA_DB_USER:-netra}
+      POSTGRES_PASSWORD: ${NETRA_DB_PASSWORD:?Set NETRA_DB_PASSWORD in .env (see .env.example)}
+    ports:
+      # Bound to localhost only. The default host port 5433 avoids clashing with other local PostgreSQL servers.
+      - "127.0.0.1:${NETRA_DB_PORT:-5433}:5432"
+    volumes:
+      # PostgreSQL 18+ images keep data under /var/lib/postgresql/<major>/docker.
+      - netra_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  netra_pgdata:

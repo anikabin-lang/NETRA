@@ -1,0 +1,14 @@
+{
+  "mode": "DRY RUN - machine-suggested labels; NOT EVIDENCE",
+  "sizes": {
+    "train": 222,
+    "validation": 38,
+    "test": 58
+  },
+  "macro_f1": {
+    "intent": 0.1967,
+    "case_assessment_text_only": 0.11,
+    "scenario_category_legacy": null,
+    "laya_shadow": null
+  }
+}

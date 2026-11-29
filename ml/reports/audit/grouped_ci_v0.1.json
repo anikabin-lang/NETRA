@@ -1,0 +1,50 @@
+{
+  "note": "Groups = scenario families of the synthetic v0.1 test split; CIs resample whole families (rows within a family share a template). Synthetic data only: not evidence of real-world performance.",
+  "systems": {
+    "netra_bec_v0.1": {
+      "n": 360,
+      "families": 12,
+      "legit_families": 2,
+      "macro_f1": 0.76,
+      "macro_f1_ci95": [
+        0.4408,
+        0.8268
+      ],
+      "legit_fpr": 0.9667,
+      "legit_fpr_ci95": [
+        0.0,
+        1.0
+      ]
+    },
+    "tfidf_v0.1": {
+      "n": 360,
+      "families": 12,
+      "legit_families": 2,
+      "macro_f1": 0.8501,
+      "macro_f1_ci95": [
+        0.5127,
+        0.9663
+      ],
+      "legit_fpr": 0.6,
+      "legit_fpr_ci95": [
+        0.0,
+        1.0
+      ]
+    },
+    "laya_english": {
+      "n": 360,
+      "families": 12,
+      "legit_families": 2,
+      "macro_f1": 0.5265,
+      "macro_f1_ci95": [
+        0.2899,
+        0.6295
+      ],
+      "legit_fpr": 0.4,
+      "legit_fpr_ci95": [
+        0.0,
+        0.8
+      ]
+    }
+  }
+}

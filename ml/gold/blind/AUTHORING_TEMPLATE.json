@@ -1,0 +1,53 @@
+{
+  "id": "nfmd-g1-blind-0001",
+  "dataset_version": "gold-v1",
+  "split": "blind_test",
+  "scenario_family": "AUTHOR-DEFINED-FAMILY",
+  "template_origin": "human:freeform",
+  "author": {
+    "type": "human",
+    "id": "H1"
+  },
+  "language": "en",
+  "channel": "email",
+  "message": {
+    "from_name": "Fictional Sender",
+    "from_address": "accounts@fictional-vendor.example",
+    "reply_to": null,
+    "subject": "Subject line",
+    "body": "Write the full message here."
+  },
+  "context": {
+    "business": "Fictional Buyer Pvt Ltd",
+    "vendor": {
+      "name": "Fictional Vendor",
+      "verified_domains": [
+        "fictional-vendor.example"
+      ],
+      "known_contact": "Name, +91-00000-00000 (on file)"
+    },
+    "beneficiary_on_record": {
+      "type": "bank_account",
+      "bank": "Sahyog Bank",
+      "account_last4": "4410",
+      "ifsc": "TEST0000123"
+    },
+    "proposed_beneficiary": null,
+    "invoice": null,
+    "verification": {
+      "callback_done": null,
+      "notes": null
+    },
+    "notes": null
+  },
+  "suggested_labels": null,
+  "annotations": [],
+  "gold": null,
+  "review_status": "draft",
+  "provenance": {
+    "created_by": "H1",
+    "created_at": "YYYY-MM-DDTHH:MM:SSZ",
+    "edited_by": []
+  },
+  "synthetic_only": true
+}

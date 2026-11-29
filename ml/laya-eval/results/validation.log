@@ -1,0 +1,5 @@
+{"event":"loaded","load_ms":2864,"rss_mb":1602,"rss_before_mb":62,"max_len":512,"head_max_len":192,"node":"v26.7.0"}
+{"event":"progress","done":50,"of":180,"rss_mb":1818}
+{"event":"progress","done":100,"of":180,"rss_mb":1935}
+{"event":"progress","done":150,"of":180,"rss_mb":1914}
+{"event":"done","package":"@receptron/laya","package_version":"0.2.0","onnxruntime_node":"1.31.1","model_repo":"receptron/laya-onnx","model_revision":"d42786bdff8a7550316339c5fbf8f46caa83ea1b","max_len":512,"head_max_len":192,"node":"v26.7.0","platform":"darwin/arm64","split":"validation","data":"../data/netra-fraud-v0.1","n":180,"load_ms":2864,"peak_rss_mb":1948,"latency_ms":{"p50":2398.3,"p95":3023.3,"max":4104.7},"questions_per_call":4,"intra_op_threads":4}
